@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "swiper/css";
+import "swiper/css/effect-cards";
 import "./globals.css";
 
 export const metadata: Metadata = {

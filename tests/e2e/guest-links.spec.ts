@@ -34,7 +34,7 @@ test.describe("persistent guest invitations", () => {
     }
   });
 
-  test("owner creates a guest, reloads the invitation and returns from the album", async ({ page }, testInfo) => {
+  test("owner creates a guest, reloads the invitation and submits a personal RSVP", async ({ page }, testInfo) => {
     const name = `bạn Hoàng Anh ${testInfo.project.name}`;
     const slug = `ban-hoang-anh-${testInfo.project.name}`;
     expect((await page.goto(`/for/${slug}`))!.status()).toBe(404);
@@ -56,8 +56,7 @@ test.describe("persistent guest invitations", () => {
     await page.reload();
     await expect(page.getByText(`Thân mời ${name}`, { exact: true })).toBeVisible();
     await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(name);
-    await page.getByRole("navigation").getByRole("link", { name: "Album", exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/album" && url.searchParams.get("for") === slug);
+    await expect(page.locator('a[href^="/album"]')).toHaveCount(0);
     await page.getByRole("navigation").getByRole("link", { name: "Lời mời", exact: true }).click();
     await expect(page).toHaveURL((url) => url.pathname === `/for/${slug}` && url.hash === "#loi-moi");
     await expect(page.getByText(`Thân mời ${name}`, { exact: true })).toBeVisible();

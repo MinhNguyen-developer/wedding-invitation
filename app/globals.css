@@ -131,91 +131,49 @@ section[id] { scroll-margin-top: 0; }
 .section-copy { font-size: 1rem; line-height: 1.85; color: rgb(var(--color-muted)); }
 
 /* Supporting editorial sections. */
-.gallery-section { position: relative; padding: 88px 0 104px; border-top: 1px solid rgb(var(--color-gold) / .2); background: rgb(var(--color-paper)); overflow: hidden; }
-/* Dedicated album preview on the invitation. */
-.album-preview { display: grid; grid-template-columns: 1.1fr .9fr; gap: 100px; align-items: center; }
+.gallery-section { position: relative; background: rgb(var(--color-paper)); overflow: hidden; }
+/* Pre-wedding photo slider on the invitation. */
+.album-preview { position: relative; }
+.album-preview-copy { display: none; }
+.album-preview-carousel { position: relative; min-width: 0; }
 .album-preview .section-title { margin-top: 24px; }
-.album-preview .section-copy { margin-top: 28px; }
-.album-preview-link { gap: 24px; margin-top: 20px; }
-.album-preview-portrait { width: min(100%, 390px); justify-self: end; padding: 20px; }
-
-/* One continuous world, with ten native scroll chapters. */
-.album-page { background: rgb(var(--color-ivory)); }
-.album-experience { position: relative; overflow: clip; }
-.album-world { position: sticky; top: 0; height: 100svh; pointer-events: none; }
-.album-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-/* Keep the opaque GPU frame underneath the complete outgoing preview. */
-.album-experience[data-renderer="webgl"] .album-canvas { opacity: 1; }
-.album-chapters { position: relative; margin-top: -100svh; }
-.album-chapter { position: relative; height: 100svh; scroll-margin-top: -6rem; perspective: 1400px; color: rgb(var(--color-burgundy)); }
-.album-chapter-dark { color: rgb(var(--color-paper)); }
-.album-chapter-visual { opacity: 1; }
-.album-chapter-background { position: absolute; inset: 0; background: #f3ede2; }
-.album-chapter-warm .album-chapter-background { background: #e5d4bb; }
-.album-chapter-dark .album-chapter-background { background: #4b1f2d; }
-.album-experience[data-renderer="webgl"] .album-chapter-visual { opacity: 0; transition: opacity 360ms ease; pointer-events: none; }
-.album-title, .album-chapter-copy, .album-scroll-hint { z-index: 1; }
-.album-chapter-copy { position: absolute; left: max(6vw, calc((100vw - 1280px) / 2)); top: 40%; width: 34%; max-width: 470px; }
-.album-chapter-number { font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; }
-.album-chapter-number span { opacity: .65; }
-.album-chapter h2 { margin-top: 22px; font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 400; }
-.album-chapter-signature { margin-top: 25px; font-size: .8125rem; letter-spacing: .03em; }
-.album-chapter-signature span { margin-inline: 8px; }
-.album-title { position: absolute; left: max(6vw, calc((100vw - 1280px) / 2)); top: 17%; width: 35%; max-width: 480px; }
-.album-title > p { font-size: .6875rem; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; }
-.album-title h1 { margin-top: 26px; font-family: var(--font-display); font-size: clamp(3.25rem, 5.6vw, 5.25rem); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
-.album-title > span { display: block; max-width: 270px; margin-top: 24px; font-size: .875rem; line-height: 1.7; }
-.album-chapter:first-child .album-chapter-copy { top: auto; bottom: 18%; }
-.album-chapter:first-child h2 { font-size: clamp(1.75rem, 2.7vw, 2.75rem); margin-top: 14px; }
-.album-chapter:first-child .album-chapter-signature { display: none; }
-.album-photo { position: absolute; right: 6%; top: 20%; width: 44%; height: 60%; padding: 14px; background: rgb(var(--color-paper)); box-shadow: 3px 3px 0 rgb(var(--color-gold) / .4), 0 32px 70px -28px rgb(var(--color-ink) / .4); transform-style: preserve-3d; }
-.album-photo img { padding: 14px; }
-.album-photo-error { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; color: rgb(var(--color-burgundy)); text-align: center; padding: 24px; }
-.album-photo-error span { font-family: var(--font-display); font-size: 1.75rem; }
-.album-demo-note { position: fixed; z-index: 20; right: max(24px, 5vw); top: 96px; padding: 6px 10px; color: rgb(var(--color-burgundy)); background: rgb(var(--color-paper) / .92); font-size: .6875rem; letter-spacing: .04em; }
-.album-scroll-hint { position: absolute; left: 6%; bottom: 38px; display: flex; align-items: center; gap: 18px; min-height: 44px; padding: 6px; font-size: .75rem; }
-.album-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; padding: 4px 8px; background: rgb(var(--color-paper) / .96); color: rgb(var(--color-burgundy)); border: 1px solid rgb(var(--color-gold) / .25); z-index: 30; box-shadow: 0 10px 30px -20px rgb(var(--color-ink) / .2); }
-.album-controls > a { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-.album-controls > a[aria-disabled="true"] { opacity: .4; }
-.album-controls > p { font-size: .75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.album-controls > p > span { margin-left: 8px; opacity: .65; }
-.album-progress { position: absolute; height: 2px; left: 0; right: 0; bottom: -1px; background: rgb(var(--color-burgundy)); transform-origin: left; }
-.album-footer { padding-bottom: 110px; }
-.album-footer .text-link { margin-top: 24px; }
-
-@media (min-aspect-ratio: 11/10) {
-  .album-photo { right: auto; width: calc(var(--photo-frame-width) * var(--photo-unit)); height: calc(var(--photo-frame-height) * var(--photo-unit)); left: calc(50% + (var(--photo-center-x) - var(--photo-frame-width) / 2) * var(--photo-unit)); top: calc(50% - var(--photo-frame-height) / 2 * var(--photo-unit)); }
-  .album-photo img { padding: calc(var(--photo-mat-y) * var(--photo-unit)) calc(var(--photo-mat-x) * var(--photo-unit)); }
+.album-preview-image { object-fit: cover; object-position: center; }
+.album-preview-image-frame { position: absolute; inset: 0; }
+.album-preview-artwork { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 32px; background: rgb(var(--color-ivory)); color: rgb(var(--color-burgundy)); text-align: center; }
+.album-preview-artwork p { font-family: var(--font-display); font-size: 1.5rem; font-style: italic; }
+.album-preview-carousel .album-preview-viewport { width: 100%; overflow: hidden; touch-action: pan-y pinch-zoom; --swiper-wrapper-transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.album-preview-carousel .album-preview-slide { position: relative; min-width: 0; height: clamp(560px, 85svh, 880px); overflow: hidden; }
+.album-preview-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: clamp(24px, 6vw, 64px); background: linear-gradient(180deg, transparent 30%, rgb(var(--color-ink) / .25) 55%, rgb(var(--color-ink) / .86)); color: rgb(var(--color-paper)); transition-property: opacity; transition-timing-function: var(--swiper-wrapper-transition-timing-function); }
+.album-preview-overlay .section-eyebrow, .album-preview-overlay .section-title { color: inherit; }
+.album-preview-overlay .section-title { max-width: 660px; font-size: clamp(2.5rem, 6.5vw, 4.25rem); }
+.album-preview-viewport:focus-visible { outline-color: rgb(var(--color-paper)); outline-offset: -6px; }
+.album-preview-controls { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: clamp(12px, 2vw, 24px); pointer-events: none; }
+.album-preview-controls button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgb(var(--color-paper) / .4); border-radius: 50%; background: rgb(var(--color-ink) / .62); color: rgb(var(--color-paper)); pointer-events: auto; transition: background 180ms ease, opacity 180ms ease; }
+.album-preview-controls button:active { background: rgb(var(--color-ink) / .85); }
+.album-preview-controls button:focus-visible { outline-color: rgb(var(--color-paper)); }
+.album-preview-controls button:disabled { opacity: .35; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .album-preview-controls button, .album-preview-controls button:disabled { opacity: 0; }
+  .album-preview-carousel:hover .album-preview-controls button, .album-preview-carousel:focus-within .album-preview-controls button { opacity: 1; }
+  .album-preview-carousel:hover .album-preview-controls button:disabled, .album-preview-carousel:focus-within .album-preview-controls button:disabled { opacity: .35; }
+  .album-preview-controls button:hover:not(:disabled) { background: rgb(var(--color-ink) / .85); }
 }
-
-@media (max-aspect-ratio: 11/10) {
-  .album-chapter-copy, .album-chapter:first-child .album-chapter-copy { top: auto; left: 24px; right: 24px; bottom: 100px; width: auto; max-width: none; text-align: center; }
-  .album-chapter h2, .album-chapter:first-child h2 { font-size: clamp(2rem, 6vw, 3rem); margin-top: 12px; }
-  .album-chapter-signature { margin-top: 12px; font-size: .75rem; }
-  .album-title { left: 20px; right: 20px; top: 115px; width: auto; max-width: none; text-align: center; }
-  .album-title h1 { font-size: clamp(1.75rem, 5.5vw, 2.5rem); margin-top: 12px; }
-  .album-title > p { font-size: .625rem; letter-spacing: .1em; }
-  .album-title > span { display: none; }
-  .album-photo img { padding: 14px; }
-  .album-demo-note { top: 80px; right: 16px; font-size: .625rem; }
-  .album-scroll-hint { display: none; }
-  .album-chapter { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 20px; padding: max(120px, 18svh) 24px 100px; }
-  .album-chapter:first-child { padding-top: 190px; }
-  .album-chapter .album-chapter-copy { position: relative; inset: auto; grid-row: 2; width: 100%; }
-  .album-chapter-visual { grid-row: 1; min-height: 0; }
-  .album-photo { position: relative; inset: auto; width: 100%; height: 100%; min-height: 0; }
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .album-preview-image-frame { transform: scale(1.025); transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+  .album-preview-slide.swiper-slide-active .album-preview-image-frame { transform: scale(1); }
 }
-@media (max-height: 600px) and (orientation: landscape) {
-  .album-title { top: 90px; }
-  .album-title h1 { font-size: 2.5rem; margin-top: 14px; }
-  .album-title > span, .album-chapter-signature { display: none; }
-  .album-chapter-copy { top: 42%; }
-  .album-chapter:first-child .album-chapter-copy { bottom: 20%; }
-  .album-chapter h2 { font-size: 2.5rem; margin-top: 12px; }
-  .album-photo { top: 23%; height: 58%; }
-  .album-demo-note { top: 82px; }
-  .album-scroll-hint { display: none; }
-  .album-controls { bottom: 12px; }
+@media (min-width: 1024px) {
+  .album-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(560px, 44vw, 760px); }
+  .album-preview-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 80px 48px 80px max(48px, calc((100vw - 1280px) / 2)); }
+  .album-preview-copy .section-title { font-size: clamp(2.25rem, 3.6vw, 3.75rem); }
+  .album-preview-carousel { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px clamp(40px, 4vw, 72px); overflow: clip; }
+  .album-preview-carousel .album-preview-viewport { width: 100%; height: clamp(560px, 50vw, 800px); }
+  .album-preview-carousel .album-preview-viewport.swiper-cards { overflow: visible; }
+  .album-preview-carousel .album-preview-slide { height: 100%; border-radius: 12px; background: rgb(var(--color-paper)); box-shadow: 0 16px 36px rgb(var(--color-ink) / .14); }
+  .album-preview-overlay { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-preview-controls button { transition: none; }
 }
 
 .venue-section { padding: 104px 0; }
@@ -335,9 +293,7 @@ textarea.form-control { min-height: 125px; resize: vertical; }
   .portrait-artwork { padding: 28px 20px; }
   .invitation-letter { margin-top: 64px; }
   .section-eyebrow { font-size: .6875rem; letter-spacing: .1em; }
-  .gallery-section, .venue-section, .rsvp-section { padding-block: 64px; }
-  .album-preview { grid-template-columns: 1fr; gap: 36px; }
-  .album-preview-portrait { width: min(100%, 390px); justify-self: center; }
+  .venue-section, .rsvp-section { padding-block: 64px; }
   .venue-layout, .rsvp-layout { grid-template-columns: 1fr; gap: 36px; }
   .rsvp-intro { position: static; }
   .rsvp-form { padding: 24px 20px; }

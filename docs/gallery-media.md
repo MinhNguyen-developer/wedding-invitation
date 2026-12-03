@@ -17,14 +17,14 @@ Set this public base URL locally and in production:
 NEXT_PUBLIC_SUPABASE_STORAGE_PUBLIC_BASE_URL=https://PROJECT_REF.supabase.co/storage/v1/object/public/pre-wedding
 ```
 
-If the variable is empty, the cover and separate `/album` page use the ten local demo photographs in `public/images/demo/`, with a visible illustrative-photo label. Their sources are recorded in `public/images/demo/SOURCES.md`.
+If the variable is empty, the invitation slider uses the local fallback paths configured in `lib/wedding-content.ts`. Included demo photo sources are recorded in `public/images/demo/SOURCES.md`.
 
 ## Replacement
 
 Replace photos by uploading new optimized files to the same object paths. Keep captions and descriptive alternative text in `lib/wedding-content.ts` aligned with the final images.
 
-Once the public base URL is configured, the cover and the 3D album automatically use those real photos and remove the demo label. You can also replace the local fallback paths in `lib/wedding-content.ts`; remove `demoAltText` for your own local photos.
+Once the public base URL is configured, the invitation slider automatically uses those real photos. You can also replace the local fallback paths in `lib/wedding-content.ts`; remove `demoAltText` for your own local photos.
 
-Each item becomes one scroll chapter in order. Captions and alternative text remain in `lib/wedding-content.ts`; the chapter count, progress and camera path follow the configured array. Open `/album#photo-05` to preview an individual chapter. Landscape and portrait photographs retain their aspect ratios in 3D.
+Each gallery item becomes one slide. Alternative text remains in `lib/wedding-content.ts`. Preview the slider at `/#album`: desktop uses stacked cards, while mobile and tablet use a sliding transition. The slider loops in both directions.
 
 Before launch, check the gallery on desktop and mobile, then verify the rendered image sources use the Supabase Storage URL.
