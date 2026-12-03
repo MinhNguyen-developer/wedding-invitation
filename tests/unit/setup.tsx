@@ -21,6 +21,12 @@ vi.stubGlobal("IntersectionObserver", class {
   disconnect() {}
 });
 
+vi.stubGlobal("ResizeObserver", class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+});
+
 vi.mock("next/image", () => ({
   default: ({
     alt,

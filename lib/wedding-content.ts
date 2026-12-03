@@ -24,7 +24,7 @@ export const weddingContent = {
     [
       {
         storageObjectPath: "photo-01.jpg",
-        localFallbackPath: "/images/demo/wedding-01.jpg",
+        localFallbackPath: "/images/pre-wedding/anh-bia.JPG",
         demoAltText: "Ảnh demo: cặp đôi trong lễ cưới ngoài trời",
         altText: "Minh và Hà trong khoảnh khắc tiền cưới dưới nắng chiều",
         caption: "Ngày nắng dịu",
@@ -32,7 +32,7 @@ export const weddingContent = {
       },
       {
         storageObjectPath: "photo-02.jpg",
-        localFallbackPath: "/images/demo/wedding-02.jpg",
+        localFallbackPath: "/images/pre-wedding/album-2.JPG",
         demoAltText: "Ảnh demo: cặp đôi và bó hoa cưới dưới nắng chiều",
         altText: "Minh và Hà trong khoảnh khắc tiền cưới bên hoa trắng",
         caption: "Một lời hẹn",
@@ -105,4 +105,22 @@ export const weddingContent = {
     ],
     GALLERY_STORAGE_PUBLIC_BASE_URL,
   ),
+  mainPageImages: createGalleryMediaItems([
+    {
+      localFallbackPath: "/images/pre-wedding/anh-bia.JPG",
+      storageObjectPath: "photo-01.jpg",
+      demoAltText: "Ảnh demo: cặp đôi trong lễ cưới ngoài trời",
+      altText: "Minh và Hà trong khoảnh khắc tiền cưới dưới nắng chiều",
+      caption: "Ngày nắng dịu",
+      displayOrder: 1,
+    },
+    {
+      storageObjectPath: "photo-01.jpg",
+      localFallbackPath: "/images/pre-wedding/anh-cong.JPG",
+      demoAltText: "Ảnh demo: cặp đôi trong lễ cưới ngoài trời",
+      altText: "Minh và Hà trong khoảnh khắc tiền cưới dưới nắng chiều",
+      caption: "Ngày nắng dịu",
+      displayOrder: 1,
+    },
+  ]),
 } as const;

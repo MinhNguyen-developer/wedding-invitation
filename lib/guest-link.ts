@@ -32,7 +32,3 @@ export function createGuestSlug(name: string): string {
 export function guestInvitationPath(slug: string): string {
   return `/for/${guestSlugSchema.parse(slug)}`;
 }
-
-export function guestAlbumPath(slug?: string): string {
-  return slug ? `/album?for=${guestSlugSchema.parse(slug)}` : "/album";
-}
