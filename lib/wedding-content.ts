@@ -12,11 +12,25 @@ export const weddingContent = {
   coupleNames: "Quốc Minh & Nhật Hà",
   brideName: "Hà",
   groomName: "Minh",
+  families: [
+    {
+      label: "Nhà trai",
+      parents: ["Ông Nguyễn Quốc Việt", "Bà Nguyễn Thu Chinh"],
+    },
+    { label: "Nhà gái", parents: ["Ông Nguyễn Minh Quang", "Bà Lê Thu Hằng"] },
+  ],
   invitationMessage:
-    "Ngày vui của chúng con sẽ thật trọn vẹn và ý nghĩa hơn nếu có sự hiện diện của ông bà, bố mẹ, người thân và những người bạn mà chúng con luôn yêu quý.\n\nThân mời mọi người đến chung vui, và cùng chúng con lưu lại những khoảnh khắc thật vui trong ngày đặc biệt này nhé!",
+    "Ngày trọng đại của chúng con sẽ trở nên trọn vẹn và ý nghĩa hơn bao giờ hết khi có sự hiện diện, lời chúc phúc của ông bà, họ hàng, cô chú cùng những người bạn thương quý.\nGia đình cùng chúng con trân trọng kính mời và rất mong được đón tiếp mọi người đến chung vui, lưu giữ những khoảnh khắc đáng nhớ trong ngày đặc biệt này.",
   weddingDate: "Thứ 7, 23 tháng 01 năm 2027",
   weddingTime: "10:30",
+  countdownTarget: "2027-01-23T10:30:00+07:00",
+  schedule: [
+    { time: "10:30", activity: "Hoạt động photobooth", icon: "camera" },
+    { time: "11:15", activity: "Nghi lễ kết đôi", icon: "ceremony" },
+    { time: "11:30", activity: "Bắt đầu tiệc mặn", icon: "meal" },
+  ] as const,
   venueName: "Promes Center",
+  venueHall: "Sảnh Marigold tầng 1",
   venueAddress: "122 - 124, Đ. Xuân Thủy, Cầu Giấy, Hà Nội",
   venueMapUrl: "https://maps.app.goo.gl/Q2ScSkPnfkteamCv6",
   attendeeLimit: Number.isFinite(MAX_ATTENDEE_COUNT) ? MAX_ATTENDEE_COUNT : 10,
