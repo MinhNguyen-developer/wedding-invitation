@@ -6,19 +6,26 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: weddingContent.coupleNames }),
   ).toBeVisible();
-  await expect(page.getByText("Trân trọng kính mời")).toBeVisible();
+  await expect(
+    page.getByText("Trân trọng kính mời", { exact: true }),
+  ).toBeVisible();
   const editorial = page.getByRole("region", {
     name: "Thiệp cưới của Quốc Minh và Nhật Hà",
   });
   const card = editorial.getByRole("region", {
     name: `Hôn lễ tổ chức vào lúc ${weddingContent.weddingTime}`,
   });
+  const venue = card.locator("#dia-diem");
+  await expect(
+    card.getByText(weddingContent.weddingTime, { exact: true }),
+  ).toBeVisible();
   await expect(card.getByText(weddingContent.weddingDate)).toBeVisible();
   await expect(
-    card.getByText(`tại ${weddingContent.venueHall}`, { exact: true }),
+    venue.getByText(`tại ${weddingContent.venueHall}`, { exact: true }),
   ).toBeVisible();
-  await expect(card.getByText(weddingContent.venueName)).toBeVisible();
-  await expect(card.getByText(weddingContent.venueAddress)).toBeVisible();
+  await expect(venue.getByText(weddingContent.venueName)).toBeVisible();
+  const venueAddress = venue.getByText(weddingContent.venueAddress);
+  await expect(venueAddress).toBeVisible();
   const timer = await editorial.getByRole("timer").boundingBox();
   const cardSection = await card.boundingBox();
   const letter = await editorial
@@ -27,10 +34,11 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   expect(cardSection!.y).toBeGreaterThanOrEqual(timer!.y + timer!.height);
   expect(cardSection!.y + cardSection!.height).toBeLessThan(letter!.y);
 
-  const address = await card
-    .getByText(weddingContent.venueAddress)
-    .boundingBox();
-  const directions = card.getByRole("link", { name: "Chỉ đường", exact: true });
+  const address = await venueAddress.boundingBox();
+  const directions = venue.getByRole("link", {
+    name: "Chỉ đường",
+    exact: true,
+  });
   await expect(directions).toBeVisible();
   await expect(directions).toHaveAttribute("href", weddingContent.venueMapUrl);
   await expect(directions).toHaveAttribute("target", "_blank");
@@ -49,13 +57,6 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
     await expect(column.getByText(father, { exact: true })).toBeVisible();
     await expect(column.getByText(mother, { exact: true })).toBeVisible();
   }
-  await expect(
-    page.locator("#dia-diem").getByText(weddingContent.weddingTime),
-  ).toBeVisible();
-  await expect(
-    page.locator("#dia-diem").getByText(weddingContent.venueName),
-  ).toBeVisible();
-
   await page.setViewportSize({ width: 320, height: 700 });
   const paper = await card.locator(".wedding-card").boundingBox();
   expect(paper!.x).toBeGreaterThan(0);

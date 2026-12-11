@@ -17,7 +17,7 @@ export function WeddingCardSection() {
             </time>
           </h2>
           <p className="wedding-card-date">{weddingContent.weddingDate}</p>
-          <div className="wedding-card-venue">
+          <div id="dia-diem" className="wedding-card-venue">
             <p>tại {weddingContent.venueHall}</p>
             <p className="wedding-card-venue-name">
               {weddingContent.venueName}

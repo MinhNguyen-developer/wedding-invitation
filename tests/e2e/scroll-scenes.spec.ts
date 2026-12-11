@@ -115,13 +115,18 @@ test.describe("without JavaScript", () => {
     await expect(
       page.getByRole("region", { name: "Thiệp cưới của Quốc Minh và Nhật Hà" }),
     ).toBeVisible();
-    await expect(
-      page.locator("#dia-diem").getByText(weddingContent.venueName),
-    ).toBeVisible();
     const opening = await page.locator("#loi-moi").boundingBox();
     expect(opening!.height).toBeLessThanOrEqual(
       await page.evaluate(() => window.innerHeight + 1),
     );
+    await page
+      .getByRole("navigation")
+      .getByRole("link", { name: "Địa điểm", exact: true })
+      .click();
+    await expect(page).toHaveURL(/#dia-diem$/);
+    await expect(
+      page.locator("#dia-diem").getByText(weddingContent.venueName),
+    ).toBeInViewport();
     await page
       .getByRole("navigation")
       .getByRole("link", { name: "RSVP", exact: true })
