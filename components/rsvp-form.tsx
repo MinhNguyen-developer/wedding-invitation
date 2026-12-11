@@ -5,10 +5,18 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { PrimaryButton, SectionEyebrow, TextArea, TextInput } from "./ui";
-import { rsvpRequestSchema, type RsvpRequest, type RsvpResponse } from "@/lib/rsvp-schema";
+import {
+  rsvpRequestSchema,
+  type RsvpRequest,
+  type RsvpResponse,
+} from "@/lib/rsvp-schema";
 import { weddingContent } from "@/lib/wedding-content";
 
-export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string }) {
+export function RsvpForm({
+  initialGuestName = "",
+}: {
+  initialGuestName?: string;
+}) {
   const [result, setResult] = useState<RsvpResponse | null>(null);
   const {
     register,
@@ -16,7 +24,7 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
     reset,
     setValue,
     watch,
-    formState: { errors, isSubmitting }
+    formState: { errors, isSubmitting },
   } = useForm<RsvpRequest>({
     resolver: zodResolver(rsvpRequestSchema),
     defaultValues: {
@@ -24,8 +32,8 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
       attendanceStatus: "attending",
       attendeeCount: 1,
       message: "",
-      website: ""
-    }
+      website: "",
+    },
   });
   const attendanceStatus = watch("attendanceStatus");
   const attendanceField = register("attendanceStatus");
@@ -39,8 +47,9 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          attendeeCount: values.attendanceStatus === "attending" ? values.attendeeCount : 0
-        })
+          attendeeCount:
+            values.attendanceStatus === "attending" ? values.attendeeCount : 0,
+        }),
       });
       const body = (await response.json()) as RsvpResponse;
       setResult(body);
@@ -51,13 +60,14 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
           attendanceStatus: "attending",
           attendeeCount: 1,
           message: "",
-          website: ""
+          website: "",
         });
       }
     } catch {
       setResult({
         ok: false,
-        message: "Chưa gửi được phản hồi. Bạn hãy kiểm tra kết nối rồi thử lại nhé."
+        message:
+          "Chưa gửi được phản hồi. Bạn hãy kiểm tra kết nối rồi thử lại nhé.",
       });
     }
   }
@@ -66,10 +76,22 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
     <section id="rsvp" className="rsvp-section" aria-labelledby="rsvp-title">
       <div className="section-shell rsvp-layout">
         <div className="rsvp-intro">
-          <SectionEyebrow>Lời hồi đáp của bạn</SectionEyebrow>
-          <h2 id="rsvp-title" className="section-title">Hẹn bạn<br /><em>trong ngày vui.</em></h2>
-          <p className="section-copy">Cho chúng mình biết bạn có thể đến chung vui không nhé. Phản hồi của bạn giúp gia đình chuẩn bị chu đáo hơn.</p>
-          <p className="rsvp-date">{weddingContent.weddingDate}<span>{weddingContent.weddingTime} · {weddingContent.venueName}</span></p>
+          <SectionEyebrow>Xác nhận tham dự</SectionEyebrow>
+          <h2 id="rsvp-title" className="section-title">
+            Hẹn bạn
+            <br />
+            <em>trong ngày vui.</em>
+          </h2>
+          <p className="section-copy">
+            Sự xác nhận của {initialGuestName || "bạn"} giúp gia đình chuẩn bị
+            tiếp đón thêm chu đáo.
+          </p>
+          <p className="rsvp-date">
+            {weddingContent.weddingDate}
+            <span>
+              {weddingContent.weddingTime} · {weddingContent.venueName}
+            </span>
+          </p>
         </div>
 
         <form
@@ -78,7 +100,13 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
           onSubmit={handleSubmit(onSubmit)}
           aria-busy={isSubmitting}
         >
-          <input tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" {...register("website")} />
+          <input
+            tabIndex={-1}
+            autoComplete="off"
+            className="hidden"
+            aria-hidden="true"
+            {...register("website")}
+          />
 
           <TextInput
             label="Họ và tên"
@@ -88,8 +116,15 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
             {...register("guestName")}
           />
 
-          <fieldset className="grid gap-3" aria-describedby={errors.attendanceStatus ? "attendance-status-error" : undefined}>
-            <legend className="text-sm font-semibold text-ink">Bạn có tham dự không?</legend>
+          <fieldset
+            className="grid gap-3"
+            aria-describedby={
+              errors.attendanceStatus ? "attendance-status-error" : undefined
+            }
+          >
+            <legend className="text-sm font-semibold text-ink">
+              Bạn có tham dự không?
+            </legend>
             <div className="attendance-options">
               <label className="attendance-option">
                 <input
@@ -102,7 +137,9 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
                     setValue("attendeeCount", 1, { shouldValidate: true });
                   }}
                 />
-                <span className="text-sm font-medium leading-5 text-ink">Có, mình sẽ tham dự</span>
+                <span className="text-sm font-medium leading-5 text-ink">
+                  Có, mình sẽ tham dự
+                </span>
               </label>
               <label className="attendance-option">
                 <input
@@ -115,11 +152,17 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
                     setValue("attendeeCount", 0, { shouldValidate: true });
                   }}
                 />
-                <span className="text-sm font-medium leading-5 text-ink">Rất tiếc, mình không tham dự</span>
+                <span className="text-sm font-medium leading-5 text-ink">
+                  Rất tiếc, mình không tham dự
+                </span>
               </label>
             </div>
             {errors.attendanceStatus?.message ? (
-              <p id="attendance-status-error" role="alert" className="field-error">
+              <p
+                id="attendance-status-error"
+                role="alert"
+                className="field-error"
+              >
                 {errors.attendanceStatus.message}
               </p>
             ) : null}
@@ -153,9 +196,15 @@ export function RsvpForm({ initialGuestName = "" }: { initialGuestName?: string 
               className={`form-feedback ${result.ok ? "form-feedback-success" : "form-feedback-error"}`}
             >
               {result.ok ? (
-                <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0"
+                />
               ) : (
-                <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                <AlertCircle
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0"
+                />
               )}
               <span>{result.message}</span>
             </div>

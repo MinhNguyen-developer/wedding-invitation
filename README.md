@@ -12,11 +12,11 @@ npm run dev
 
 Open `http://127.0.0.1:3001`.
 
-The invitation opens with a real WebGL scene: folded champagne curtains, reflective gold wedding bands, an architectural alcove and a perspective camera controlled by scrolling. The home page includes a ten-photo Swiper gallery with stacked cards on desktop and smooth sliding photos on mobile and tablet. The editorial cover retains its layered photo frame. The Three.js opening loads as it enters view, pauses offscreen/in hidden tabs and falls back to HTML/CSS 3D when WebGL fails.
+The invitation opens with a static burgundy curtain and white lettering. The home page includes a ten-photo Swiper gallery with stacked cards on desktop and smooth sliding photos on mobile and tablet. The editorial cover retains its layered photo frame.
 
 The gallery photos are configured in `lib/wedding-content.ts`. Configure the existing gallery Storage base URL and upload `photo-01.jpg` through `photo-10.jpg` to replace local fallback photos with hosted images. A failed photo shows a placeholder while slider navigation remains available. See [gallery media](docs/gallery-media.md) for local replacement and source credits. Venue content and the RSVP contract retain their existing behavior.
 
-The opening uses lightweight WebP posters rendered from the actual 3D curtains, so loading or re-entering the page keeps the same lighting and curtain shape. The rendered canvas becomes fully visible before the fallback fades away. Regenerate the desktop/portrait posters after changing the opening scene with `node scripts/render-stage-posters.mjs` while the local preview is running (an optional first argument selects another base URL).
+The opening uses separate desktop and portrait WebP curtain images, tinted burgundy in CSS.
 
 ## Environment Variables
 

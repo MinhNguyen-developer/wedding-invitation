@@ -1,42 +1,43 @@
 import { ChevronDown } from "lucide-react";
 import { EditorialPortrait } from "./editorial-portrait";
-import { OpeningStage, ScrollReveal } from "./scroll-scenes";
+import { ScrollReveal } from "./scroll-scenes";
 import { SectionEyebrow } from "./ui";
+import { WeddingCardSection } from "./wedding-card-section";
+import { WeddingCountdown } from "./wedding-countdown";
 import { weddingContent } from "@/lib/wedding-content";
 
-export function InvitationSection({
-  guestName,
-}: {
-  guestName?: string;
-}) {
+export function InvitationSection({ guestName }: { guestName?: string }) {
   const [groom, bride] = weddingContent.coupleNames.split(" & ");
 
   return (
     <>
-      <OpeningStage>
-        {guestName ? (
-          <p className="stage-guest-greeting">Thân mời {guestName}</p>
-        ) : (
+      <section
+        id="loi-moi"
+        className="opening-stage"
+        aria-label="Mở thiệp cưới"
+      >
+        <div className="stage-content">
           <p className="stage-eyebrow">Trân trọng kính mời</p>
-        )}
-        <h1 className="stage-title" aria-label={weddingContent.coupleNames}>
-          <span>{groom}</span>
-          <em>&</em>
-          <span>{bride}</span>
-        </h1>
-        <p className="stage-date">{weddingContent.weddingDate}</p>
-        <a className="stage-rsvp" href="#rsvp">
-          Xác nhận tham dự
-        </a>
-        <a
-          className="stage-scroll"
-          href="#thiep-cuoi"
-          aria-label="Khám phá lời mời"
-        >
-          <span>Cuộn để mở lời hẹn</span>
-          <ChevronDown aria-hidden="true" size={18} strokeWidth={1} />
-        </a>
-      </OpeningStage>
+          {guestName ? (
+            <p className="stage-guest-greeting">{guestName}</p>
+          ) : null}
+          <p className="stage-invitation-line">tới dự đám cưới của</p>
+
+          <h1 className="stage-title" aria-label={weddingContent.coupleNames}>
+            <span>{groom}</span>
+            <em>&</em>
+            <span>{bride}</span>
+          </h1>
+          <a
+            className="stage-scroll"
+            href="#thiep-cuoi"
+            aria-label="Khám phá lời mời"
+          >
+            <span>Cuộn để mở lời hẹn</span>
+            <ChevronDown aria-hidden="true" size={18} strokeWidth={1} />
+          </a>
+        </div>
+      </section>
 
       <section
         id="thiep-cuoi"
@@ -44,40 +45,32 @@ export function InvitationSection({
         aria-label="Thiệp cưới của Quốc Minh và Nhật Hà"
       >
         <div className="section-shell">
-          <div className="editorial-masthead">
+          {/* <div className="editorial-masthead">
             <span>Chuyện chúng mình</span>
             <span>Ngày chung đôi</span>
-          </div>
+          </div> */}
           <div className="editorial-cover">
-            <ScrollReveal className="editorial-intro">
-              <SectionEyebrow>Một lời hẹn trăm năm</SectionEyebrow>
-              <h2
-                className="cover-title"
-                aria-label={`Chuyện của ${weddingContent.coupleNames}`}
-              >
-                <span>{groom}</span>
-                <em>&</em>
-                <span>{bride}</span>
+            <div className="cover-portrait">
+              <figure className="cover-figure">
+                <EditorialPortrait photo={weddingContent.mainPageImages[1]} />
+                <figcaption>
+                  <span>Mình cùng viết tiếp</span>
+                  <span>Một câu chuyện yêu thương</span>
+                </figcaption>
+              </figure>
+              <h2 className="cover-countdown-heading">
+                Từ bạn bè thành bạn đời sau:
               </h2>
-              <p className="cover-deck">
-                Từ hôm nay,
-                <br />
-                <em>và mãi về sau.</em>
-              </p>
-            </ScrollReveal>
-            <figure className="cover-figure">
-              <EditorialPortrait photo={weddingContent.mainPageImages[1]} />
-              <figcaption>
-                <span>Mình cùng viết tiếp</span>
-                <span>Một câu chuyện yêu thương</span>
-              </figcaption>
-            </figure>
+              <WeddingCountdown target={weddingContent.countdownTarget} />
+            </div>
           </div>
+        </div>
+        <WeddingCardSection />
+        <div className="section-shell">
           <ScrollReveal className="invitation-letter">
-            <SectionEyebrow>Gửi những người chúng mình yêu quý</SectionEyebrow>
-            <h3 className="letter-heading">
-              Ngày vui, <em>có bạn.</em>
-            </h3>
+            <SectionEyebrow>
+              Gửi đến gia đình và những người thương yêu
+            </SectionEyebrow>
             <p className="letter-body">{weddingContent.invitationMessage}</p>
             <div className="letter-signature">
               {weddingContent.groomName} & {weddingContent.brideName}
