@@ -6,7 +6,7 @@ function AlbumPreviewCopy({ titleId }: { titleId: string }) {
   return (
     <>
       <SectionEyebrow>Pre-wedding moments</SectionEyebrow>
-      <h2 id={titleId} className="section-title">
+      <h2 id={titleId} className="section-title" data-text-motion="up">
         Chúng mình,
         <br />
         <em>trong từng khoảnh khắc.</em>

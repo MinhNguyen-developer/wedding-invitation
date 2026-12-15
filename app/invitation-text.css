@@ -1,0 +1,73 @@
+#main-content,
+.site-footer {
+  --font-display: "Lora", Georgia, serif;
+  font-family: var(--font-display);
+}
+
+.letter-body {
+  font-family: "Lora", "Lora paragraph fallback", Georgia, serif;
+}
+
+/* Keep line wrapping close to Lora while the invitation's longest text loads. */
+@font-face {
+  font-family: "Lora paragraph fallback";
+  src: local("Georgia");
+  size-adjust: 105%;
+}
+
+.stage-title em,
+.section-title em,
+.letter-signature {
+  font-family: "Great Vibes", "Lora", Georgia, serif;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.rsvp-form {
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-content [data-text-motion],
+  [data-text-revealed] {
+    animation: invitation-text-reveal 1s ease;
+  }
+
+  .stage-content [data-text-motion="pulse"] {
+    animation-name: invitation-text-pulse;
+  }
+
+  [data-text-revealed]:focus-within {
+    animation: none;
+  }
+
+  @keyframes invitation-text-reveal {
+    from {
+      opacity: 0;
+      transform: translate(var(--text-entry-x, 0px), var(--text-entry-y, 20px));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes invitation-text-pulse {
+    50% {
+      transform: scale(1.1);
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  [data-text-motion="left"] {
+    --text-entry-x: -20px;
+    --text-entry-y: 0px;
+  }
+
+  [data-text-motion="right"] {
+    --text-entry-x: 40px;
+    --text-entry-y: 0px;
+  }
+}

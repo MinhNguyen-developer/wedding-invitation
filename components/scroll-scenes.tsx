@@ -1,7 +1,32 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+
+export function InvitationTextMotion() {
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      "[data-text-motion]:not([data-text-revealed], .stage-content *)",
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+
+          entry.target.setAttribute("data-text-revealed", "");
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 24px 20px" },
+    );
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
+  return null;
+}
 
 export function ScrollReveal({
   children,

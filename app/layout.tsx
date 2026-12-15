@@ -3,9 +3,12 @@ import { weddingContent } from "@/lib/wedding-content";
 import "swiper/css";
 import "swiper/css/effect-cards";
 import "./globals.css";
+import "./invitation-fonts.css";
+import "./invitation-text.css";
 
 const shareTitle = "Thiệp mời đám cưới";
-const shareDescription = "Trân trọng mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
+const shareDescription =
+  "Trân trọng mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
 const shareImage = {
   url: weddingContent.gallery[0].publicUrl,
   alt: `Ảnh cưới của ${weddingContent.coupleNames}`,
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {

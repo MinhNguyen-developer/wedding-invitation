@@ -52,7 +52,7 @@ export function EditorialPortrait({ photo }: { photo: GalleryMediaItem }) {
                 priority
                 src={photo.publicUrl}
                 alt={photo.altText}
-                sizes="(min-width: 1024px) 42vw, (min-width: 768px) 48vw, 92vw"
+                sizes="(min-width: 540px) 500px, calc(100vw - 40px)"
                 className="object-cover"
                 onError={() => setFailedSource(photo.publicUrl)}
               />

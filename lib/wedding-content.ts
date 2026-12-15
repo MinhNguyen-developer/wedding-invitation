@@ -8,6 +8,9 @@ export const MAX_ATTENDEE_COUNT = Number.parseInt(
 export const GALLERY_STORAGE_PUBLIC_BASE_URL =
   process.env.NEXT_PUBLIC_SUPABASE_STORAGE_PUBLIC_BASE_URL;
 
+const weddingWeekday = "Thứ 7";
+const weddingCalendarDate = "ngày 23 tháng 01 năm 2027";
+
 export const weddingContent = {
   coupleNames: "Quốc Minh & Nhật Hà",
   brideName: "Hà",
@@ -20,14 +23,16 @@ export const weddingContent = {
     { label: "Nhà gái", parents: ["Ông Nguyễn Minh Quang", "Bà Lê Thu Hằng"] },
   ],
   invitationMessage:
-    "Ngày trọng đại của chúng con sẽ trở nên trọn vẹn và ý nghĩa hơn bao giờ hết khi có sự hiện diện, lời chúc phúc của ông bà, họ hàng, cô chú cùng những người bạn thương quý.\nGia đình cùng chúng con trân trọng kính mời và rất mong được đón tiếp mọi người đến chung vui, lưu giữ những khoảnh khắc đáng nhớ trong ngày đặc biệt này.",
-  weddingDate: "Thứ 7, 23 tháng 01 năm 2027",
+    "Ngày trọng đại của chúng con sẽ trở nên trọn vẹn và ý nghĩa hơn bao giờ hết khi có sự hiện diện, lời chúc phúc của ông bà, họ hàng, cô chú, anh chị, cùng những người bạn thương quý.\nGia đình cùng chúng con trân trọng kính mời và rất mong được đón tiếp ông bà, họ hàng, cô chú, anh chị, cùng những người bạn thương quý đến chung vui, lưu giữ những khoảnh khắc đáng nhớ trong ngày đặc biệt này.",
+  weddingDate: `${weddingWeekday}, ${weddingCalendarDate}`,
+  weddingWeekday,
+  weddingCalendarDate,
   weddingTime: "10:30",
   countdownTarget: "2027-01-23T10:30:00+07:00",
   schedule: [
     { time: "10:30", activity: "Hoạt động photobooth", icon: "camera" },
     { time: "11:15", activity: "Nghi lễ kết đôi", icon: "ceremony" },
-    { time: "11:30", activity: "Bắt đầu tiệc mặn", icon: "meal" },
+    { time: "11:30", activity: "Bắt đầu tiệc", icon: "meal" },
   ] as const,
   venueName: "Promes Center",
   venueHall: "Sảnh Marigold tầng 1",

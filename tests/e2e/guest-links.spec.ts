@@ -205,7 +205,7 @@ test.describe("persistent guest invitations", () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto((await response.json()).path);
     const opening = page.getByRole("region", { name: "Mở thiệp cưới" });
-    const invitationLine = opening.getByText("Trân trọng kính mời", {
+    const invitationLine = opening.getByText("Trân trọng kính mời quý khách", {
       exact: true,
     });
     const guest = opening.getByText(displayName, { exact: true });

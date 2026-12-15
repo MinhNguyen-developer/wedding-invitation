@@ -168,7 +168,7 @@ section[id] {
   text-decoration: none;
 }
 
-/* Screen one: a static curtain backdrop. */
+/* Screen one: the curtain moves independently of the invitation. */
 .opening-stage {
   display: grid;
   grid-template-rows: 1fr auto;
@@ -182,6 +182,32 @@ section[id] {
 @media (max-aspect-ratio: 9/10) {
   .opening-stage {
     background-image: url("/images/stage/closed-portrait.webp");
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .opening-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: inherit;
+    background-blend-mode: inherit;
+    pointer-events: none;
+    transform-origin: center top;
+    animation: curtain-sway 4.8s ease-in-out;
+  }
+  @keyframes curtain-sway {
+    28% {
+      transform: scaleX(1.035) skewX(0.38deg);
+    }
+    65% {
+      transform: scaleX(1.028) skewX(-0.3deg);
+    }
   }
 }
 .stage-content {
@@ -276,11 +302,7 @@ section[id] {
   text-transform: uppercase;
 }
 .editorial-cover {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 64px;
-  align-items: center;
-  /* padding-top: 60px; */
+  padding-block-start: clamp(32px, 4vw, 56px);
 }
 .editorial-intro {
   padding-block: 20px;
@@ -322,7 +344,8 @@ section[id] {
   border-color: transparent;
 }
 .cover-portrait {
-  min-width: 0;
+  width: min(100%, 500px);
+  margin-inline: auto;
 }
 .editorial-portrait {
   position: relative;
@@ -732,6 +755,7 @@ section[id] {
     rgb(var(--color-burgundy));
 }
 .wedding-card {
+  --wedding-card-small-text-size: 0.75rem;
   display: grid;
   grid-template-rows: 1fr auto;
   align-items: center;
@@ -779,7 +803,7 @@ section[id] {
   padding: 4px 10px;
   border-radius: 6px;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: var(--wedding-card-small-text-size);
   line-height: 1rem;
 }
 .wedding-card-families {
@@ -798,6 +822,39 @@ section[id] {
   margin: 4px 0 0;
   font-size: clamp(0.875rem, 2vw, 1.0625rem);
   text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .wedding-card-weekday {
+    display: block;
+  }
+  .wedding-card-weekday,
+  .wedding-card-families dt,
+  .wedding-card-families dd {
+    font-size: var(--wedding-card-small-text-size);
+  }
+  .wedding-card-families {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 6px;
+    margin-inline: -6px;
+  }
+  .wedding-card-families > div {
+    flex: 1 0 max-content;
+  }
+  .wedding-card-families dd {
+    white-space: nowrap;
+  }
+  .wedding-card-date-comma {
+    display: none;
+  }
+  .wedding-card-calendar-date {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(1rem, 5vw, 1.375rem);
+    font-weight: 700;
+    white-space: nowrap;
+  }
 }
 
 .wedding-timeline {
@@ -1295,15 +1352,7 @@ textarea.form-control {
     width: min(1280px, calc(100% - 96px));
   }
 }
-@media (min-width: 1440px) {
-  .editorial-cover {
-    gap: 100px;
-  }
-}
 @media (max-width: 1023px) {
-  .editorial-cover {
-    gap: 32px;
-  }
   .cover-title {
     font-size: clamp(3.25rem, 7vw, 5.5rem);
   }
@@ -1360,11 +1409,6 @@ textarea.form-control {
     font-size: 0.6875rem;
     letter-spacing: 0.1em;
   }
-  .editorial-cover {
-    grid-template-columns: 1fr;
-    padding-top: 32px;
-    gap: 32px;
-  }
   .editorial-intro {
     padding: 0;
   }
@@ -1378,10 +1422,6 @@ textarea.form-control {
   .cover-deck {
     margin-block: 24px 14px;
     font-size: 1.75rem;
-  }
-  .cover-portrait {
-    width: min(100%, 520px);
-    justify-self: end;
   }
   .cover-figure figcaption {
     gap: 12px;

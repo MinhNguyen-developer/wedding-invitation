@@ -7,7 +7,7 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: weddingContent.coupleNames }),
   ).toBeVisible();
   await expect(
-    page.getByText("Trân trọng kính mời", { exact: true }),
+    page.getByText("Trân trọng kính mời quý khách", { exact: true }),
   ).toBeVisible();
   const editorial = page.getByRole("region", {
     name: "Thiệp cưới của Quốc Minh và Nhật Hà",

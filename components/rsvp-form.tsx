@@ -77,16 +77,16 @@ export function RsvpForm({
       <div className="section-shell rsvp-layout">
         <div className="rsvp-intro">
           <SectionEyebrow>Xác nhận tham dự</SectionEyebrow>
-          <h2 id="rsvp-title" className="section-title">
+          <h2 id="rsvp-title" className="section-title" data-text-motion="up">
             Hẹn bạn
             <br />
             <em>trong ngày vui.</em>
           </h2>
-          <p className="section-copy">
+          <p className="section-copy" data-text-motion="up">
             Sự xác nhận của {initialGuestName || "bạn"} giúp gia đình chuẩn bị
             tiếp đón thêm chu đáo.
           </p>
-          <p className="rsvp-date">
+          <p className="rsvp-date" data-text-motion="up">
             {weddingContent.weddingDate}
             <span>
               {weddingContent.weddingTime} · {weddingContent.venueName}

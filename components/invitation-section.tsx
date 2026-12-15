@@ -1,6 +1,5 @@
 import { ChevronDown } from "lucide-react";
 import { EditorialPortrait } from "./editorial-portrait";
-import { ScrollReveal } from "./scroll-scenes";
 import { SectionEyebrow } from "./ui";
 import { WeddingCardSection } from "./wedding-card-section";
 import { WeddingCountdown } from "./wedding-countdown";
@@ -17,16 +16,22 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
         aria-label="Mở thiệp cưới"
       >
         <div className="stage-content">
-          <p className="stage-eyebrow">Trân trọng kính mời</p>
+          <p className="stage-eyebrow" data-text-motion="up">
+            Trân trọng kính mời quý khách
+          </p>
           {guestName ? (
-            <p className="stage-guest-greeting">{guestName}</p>
+            <p className="stage-guest-greeting" data-text-motion="up">
+              {guestName}
+            </p>
           ) : null}
-          <p className="stage-invitation-line">tới dự đám cưới của</p>
+          <p className="stage-invitation-line" data-text-motion="up">
+            tới dự đám cưới của
+          </p>
 
           <h1 className="stage-title" aria-label={weddingContent.coupleNames}>
-            <span>{groom}</span>
-            <em>&</em>
-            <span>{bride}</span>
+            <span data-text-motion="up">{groom}</span>
+            <em data-text-motion="pulse">&</em>
+            <span data-text-motion="up">{bride}</span>
           </h1>
           <a
             className="stage-scroll"
@@ -53,12 +58,12 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
             <div className="cover-portrait">
               <figure className="cover-figure">
                 <EditorialPortrait photo={weddingContent.mainPageImages[1]} />
-                <figcaption>
+                <figcaption data-text-motion="up">
                   <span>Mình cùng viết tiếp</span>
                   <span>Một câu chuyện yêu thương</span>
                 </figcaption>
               </figure>
-              <h2 className="cover-countdown-heading">
+              <h2 className="cover-countdown-heading" data-text-motion="up">
                 Từ bạn bè thành bạn đời sau:
               </h2>
               <WeddingCountdown target={weddingContent.countdownTarget} />
@@ -67,7 +72,7 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
         </div>
         <WeddingCardSection />
         <div className="section-shell">
-          <ScrollReveal className="invitation-letter">
+          <div className="invitation-letter" data-text-motion="up">
             <SectionEyebrow>
               Gửi đến gia đình và những người thương yêu
             </SectionEyebrow>
@@ -75,7 +80,7 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
             <div className="letter-signature">
               {weddingContent.groomName} & {weddingContent.brideName}
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
     </>

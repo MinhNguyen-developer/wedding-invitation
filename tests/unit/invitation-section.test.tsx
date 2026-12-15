@@ -10,7 +10,9 @@ describe("InvitationSection", () => {
     renderWithProviders(<InvitationSection guestName="bạn Hoàng Anh" />);
     const opening = screen.getByRole("region", { name: "Mở thiệp cưới" });
     expect(
-      within(opening).getByText("Trân trọng kính mời", { selector: "p" }),
+      within(opening).getByText("Trân trọng kính mời quý khách", {
+        selector: "p",
+      }),
     ).toBeInTheDocument();
     const guest = within(opening).getByText("bạn Hoàng Anh", { selector: "p" });
     expect(guest.nextElementSibling).toBe(
