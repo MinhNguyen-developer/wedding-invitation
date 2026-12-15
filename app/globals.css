@@ -199,13 +199,16 @@ section[id] {
     background-blend-mode: inherit;
     pointer-events: none;
     transform-origin: center top;
-    animation: curtain-sway 4.8s ease-in-out;
+    animation: curtain-sway 14s ease-in-out infinite paused;
+  }
+  .opening-stage[data-curtain-visible]::before {
+    animation-play-state: running;
   }
   @keyframes curtain-sway {
-    28% {
+    25% {
       transform: scaleX(1.035) skewX(0.38deg);
     }
-    65% {
+    75% {
       transform: scaleX(1.028) skewX(-0.3deg);
     }
   }

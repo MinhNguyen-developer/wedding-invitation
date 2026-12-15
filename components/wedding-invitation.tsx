@@ -1,7 +1,7 @@
 import { InvitationSection } from "./invitation-section";
 import { PhotoGallery } from "./photo-gallery";
 import { RsvpForm } from "./rsvp-form";
-import { InvitationTextMotion } from "./scroll-scenes";
+import { InvitationMotion } from "./scroll-scenes";
 import { SiteNav } from "./site-nav";
 import { WeddingTimeline } from "./wedding-timeline";
 import { weddingContent } from "@/lib/wedding-content";
@@ -19,7 +19,7 @@ export function WeddingInvitation({
         Bỏ qua điều hướng, đến nội dung chính
       </a>
       <SiteNav />
-      <InvitationTextMotion key={guestSlug} />
+      <InvitationMotion key={guestSlug} />
       <main id="main-content" tabIndex={-1}>
         <InvitationSection guestName={guestName} />
         <PhotoGallery />

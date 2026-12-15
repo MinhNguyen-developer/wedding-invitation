@@ -3,8 +3,9 @@
 import { motion } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
 
-export function InvitationTextMotion() {
+export function InvitationMotion() {
   useEffect(() => {
+    const curtain = document.getElementById("loi-moi");
     const targets = document.querySelectorAll(
       "[data-text-motion]:not([data-text-revealed], .stage-content *)",
     );
@@ -12,6 +13,13 @@ export function InvitationTextMotion() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (entry.target === curtain) {
+            curtain.toggleAttribute(
+              "data-curtain-visible",
+              entry.isIntersecting,
+            );
+            continue;
+          }
           if (!entry.isIntersecting) continue;
 
           entry.target.setAttribute("data-text-revealed", "");
@@ -21,8 +29,12 @@ export function InvitationTextMotion() {
       { rootMargin: "0px 24px 20px" },
     );
 
+    if (curtain) observer.observe(curtain);
     targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      curtain?.removeAttribute("data-curtain-visible");
+    };
   }, []);
 
   return null;
