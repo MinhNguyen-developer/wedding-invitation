@@ -755,6 +755,12 @@ section[id] {
 .wedding-card-section {
   margin-top: clamp(28px, 4vw, 56px);
   padding: clamp(36px, 7vw, 96px) 16px;
+  background: radial-gradient(
+      ellipse at top,
+      rgb(var(--color-petal) / 0.15),
+      transparent 72%
+    )
+    rgb(var(--color-burgundy));
 }
 .wedding-card {
   --wedding-card-small-text-size: 0.75rem;
