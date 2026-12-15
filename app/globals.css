@@ -170,34 +170,33 @@ section[id] {
 
 /* Screen one: the curtain moves independently of the invitation. */
 .opening-stage {
+  --curtain-image: url("/images/stage/closed-desktop.webp");
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: 100svh;
   padding: 96px 40px 28px;
   color: #fff;
-  background: rgb(var(--color-burgundy))
-    url("/images/stage/closed-desktop.webp") center / cover no-repeat;
-  background-blend-mode: multiply;
+  background-color: rgb(var(--color-burgundy));
 }
 @media (max-aspect-ratio: 9/10) {
   .opening-stage {
-    background-image: url("/images/stage/closed-portrait.webp");
+    --curtain-image: url("/images/stage/closed-portrait.webp");
   }
 }
+.opening-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--curtain-image) center bottom / cover no-repeat;
+  filter: url("#curtain-palette");
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .opening-stage {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-  }
   .opening-stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: inherit;
-    background-blend-mode: inherit;
-    pointer-events: none;
     transform-origin: center top;
     animation: curtain-sway 10s ease-in-out infinite paused;
   }

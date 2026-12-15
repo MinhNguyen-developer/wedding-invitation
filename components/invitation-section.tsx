@@ -15,6 +15,32 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
         className="opening-stage"
         aria-label="Mở thiệp cưới"
       >
+        <svg className="absolute" width="0" height="0" aria-hidden="true">
+          <filter id="curtain-palette" colorInterpolationFilters="sRGB">
+            {/* Normalize the poster's 218–248 luma range before mapping the
+                fabric to burgundy and the brightest pixels below it to beige. */}
+            <feColorMatrix
+              values="1.807 6.079 0.614 0 -7.267
+                      1.807 6.079 0.614 0 -7.267
+                      1.807 6.079 0.614 0 -7.267
+                      0     0     0     1  0"
+            />
+            <feComponentTransfer>
+              <feFuncR
+                type="table"
+                tableValues=".25 .30 .34 .39 .45 .51 .57 .62 .90 .90 .90"
+              />
+              <feFuncG
+                type="table"
+                tableValues=".08 .09 .10 .12 .15 .18 .21 .24 .835 .835 .835"
+              />
+              <feFuncB
+                type="table"
+                tableValues=".11 .12 .14 .17 .21 .25 .28 .31 .75 .75 .75"
+              />
+            </feComponentTransfer>
+          </filter>
+        </svg>
         <div className="stage-content">
           <p className="stage-eyebrow" data-text-motion="up">
             Trân trọng kính mời quý khách

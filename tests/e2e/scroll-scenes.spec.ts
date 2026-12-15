@@ -30,10 +30,20 @@ test("the burgundy opening scrolls with the page and RSVP remains reachable", as
     name: weddingContent.coupleNames,
   });
   await expect(stage).toHaveCSS("background-color", "rgb(101, 31, 45)");
-  await expect(stage).toHaveCSS(
-    "background-image",
-    /closed-(desktop|portrait)\.webp/,
-  );
+  const curtainBackground = () =>
+    stage.evaluate((element) => {
+      const style = getComputedStyle(element, "::before");
+      return {
+        image: style.backgroundImage,
+        position: style.backgroundPosition,
+        filter: style.filter,
+      };
+    });
+  await expect.poll(curtainBackground).toMatchObject({
+    image: expect.stringMatching(/closed-(desktop|portrait)\.webp/),
+    position: "50% 100%",
+    filter: expect.stringContaining("#curtain-palette"),
+  });
   await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(stage.locator("canvas")).toHaveCount(0);
 
@@ -43,7 +53,7 @@ test("the burgundy opening scrolls with the page and RSVP remains reachable", as
     .poll(async () => Math.round((await title.boundingBox())!.y))
     .toBe(Math.round(initialTitleY - 150));
   await expect(title).toHaveCSS("opacity", "1");
-  await expect(stage).toHaveCSS("background-position", "50% 50%");
+  expect((await curtainBackground()).position).toBe("50% 100%");
 
   await page
     .getByRole("navigation")
