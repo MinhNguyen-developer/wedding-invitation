@@ -11,6 +11,8 @@
   --color-petal: 238 222 215;
   --color-ivory: 247 243 235;
   --color-paper: 255 253 248;
+  --color-invitation-beige: 229 212 191;
+  --color-invitation-paper: 248 239 225;
   --color-champagne: 212 192 160;
   --color-gold: 112 82 51;
   --color-sage: 67 91 65;
@@ -105,12 +107,18 @@ section[id] {
   transform: translateY(0);
 }
 
+#main-content,
+.site-footer {
+  --color-muted: 98 88 77;
+  background-color: rgb(var(--color-invitation-beige));
+}
+
 /* A quiet, persistent route to the invitation's practical information. */
 .site-nav {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  background: rgb(var(--color-ivory) / 0.96);
+  background: rgb(var(--color-invitation-beige));
   border-bottom: 1px solid rgb(var(--color-gold) / 0.16);
 }
 .nav-inner {
@@ -289,7 +297,6 @@ section[id] {
 .editorial-section {
   position: relative;
   overflow: clip;
-  background: rgb(var(--color-ivory));
   padding: 0 0 108px;
 }
 .editorial-masthead {
@@ -367,7 +374,7 @@ section[id] {
   position: absolute;
   inset: 0;
   padding: 14px 14px 42px;
-  background: rgb(var(--color-paper));
+  background: rgb(var(--color-invitation-paper));
   transform-style: preserve-3d;
   box-shadow:
     2px 2px 0 rgb(var(--color-champagne)),
@@ -405,12 +412,12 @@ section[id] {
   background:
     radial-gradient(
       ellipse at 30% 25%,
-      rgb(var(--color-paper)),
+      rgb(var(--color-invitation-paper)),
       transparent 70%
     ),
     linear-gradient(
       130deg,
-      rgb(var(--color-ivory)),
+      rgb(var(--color-invitation-beige)),
       rgb(var(--color-champagne))
     );
   color: rgb(var(--color-burgundy));
@@ -491,7 +498,7 @@ section[id] {
   text-align: center;
 }
 .invitation-letter .section-eyebrow {
-  justify-content: center;
+  display: block;
   color: rgb(var(--color-burgundy));
   font-size: clamp(0.8125rem, 1.6vw, 0.875rem);
 }
@@ -554,7 +561,6 @@ section[id] {
 /* Supporting editorial sections. */
 .gallery-section {
   position: relative;
-  background: rgb(var(--color-paper));
   overflow: hidden;
 }
 /* Pre-wedding photo slider on the invitation. */
@@ -588,7 +594,7 @@ section[id] {
   justify-content: center;
   gap: 24px;
   padding: 32px;
-  background: rgb(var(--color-ivory));
+  background: rgb(var(--color-invitation-paper));
   color: rgb(var(--color-burgundy));
   text-align: center;
 }
@@ -733,7 +739,7 @@ section[id] {
   .album-preview-carousel .album-preview-slide {
     height: 100%;
     border-radius: 12px;
-    background: rgb(var(--color-paper));
+    background: rgb(var(--color-invitation-paper));
     box-shadow: 0 16px 36px rgb(var(--color-ink) / 0.14);
   }
   .album-preview-overlay {
@@ -749,12 +755,6 @@ section[id] {
 .wedding-card-section {
   margin-top: clamp(28px, 4vw, 56px);
   padding: clamp(36px, 7vw, 96px) 16px;
-  background: radial-gradient(
-      ellipse at top,
-      rgb(var(--color-petal) / 0.15),
-      transparent 72%
-    )
-    rgb(var(--color-burgundy));
 }
 .wedding-card {
   --wedding-card-small-text-size: 0.75rem;
@@ -766,9 +766,10 @@ section[id] {
   aspect-ratio: 4 / 5;
   margin-inline: auto;
   padding: clamp(52px, 8vw, 88px) clamp(28px, 8vw, 76px) clamp(52px, 8vw, 88px);
-  background: rgb(var(--color-paper))
+  background: rgb(var(--color-invitation-paper))
     url("/images/wedding-card/embossed-paper.webp") center / 100% 100% no-repeat;
-  box-shadow: 0 24px 55px rgb(var(--color-ink) / 0.38);
+  background-blend-mode: multiply;
+  box-shadow: 0 24px 55px rgb(var(--color-ink) / 0.19);
   font-family: var(--font-display);
   text-align: center;
 }
@@ -861,7 +862,6 @@ section[id] {
 
 .wedding-timeline {
   padding-block: clamp(56px, 8vw, 104px);
-  background: rgb(var(--color-ivory));
 }
 .wedding-timeline .section-title {
   text-align: center;
@@ -898,7 +898,7 @@ section[id] {
   height: 48px;
   border: 1px solid rgb(var(--color-gold) / 0.3);
   border-radius: 50%;
-  background: rgb(var(--color-paper));
+  background: rgb(var(--color-invitation-paper));
   color: rgb(var(--color-burgundy));
 }
 .wedding-timeline-details time {
@@ -985,7 +985,6 @@ section[id] {
 }
 .rsvp-section {
   padding: 96px 0;
-  background: rgb(var(--color-burgundy));
 }
 .rsvp-layout {
   display: grid;
@@ -997,24 +996,19 @@ section[id] {
   position: sticky;
   top: 112px;
 }
-.rsvp-intro .section-eyebrow {
-  color: rgb(var(--color-champagne));
-}
 .rsvp-intro .section-title {
   margin-top: 28px;
-  color: rgb(var(--color-paper));
 }
 .rsvp-intro .section-copy {
   margin-top: 24px;
-  color: rgb(var(--color-ivory) / 0.85);
 }
 .rsvp-date {
   margin-top: 32px;
   padding-top: 24px;
-  border-top: 1px solid rgb(var(--color-paper) / 0.3);
+  border-top: 1px solid rgb(var(--color-gold) / 0.3);
   font-size: 0.875rem;
   line-height: 1.9;
-  color: rgb(var(--color-ivory));
+  color: rgb(var(--color-muted));
 }
 .rsvp-date span {
   display: block;
@@ -1022,7 +1016,7 @@ section[id] {
 .rsvp-form {
   display: grid;
   gap: 26px;
-  background: rgb(var(--color-paper));
+  background: rgb(var(--color-invitation-paper));
   padding: 40px;
 }
 .field-label {
@@ -1150,7 +1144,6 @@ textarea.form-control {
 .site-footer {
   padding: 56px 20px;
   text-align: center;
-  background: rgb(var(--color-paper));
 }
 .footer-thanks {
   font-family: var(--font-display);

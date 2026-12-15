@@ -100,7 +100,8 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
         <div className="section-shell">
           <div className="invitation-letter" data-text-motion="up">
             <SectionEyebrow>
-              Gửi đến gia đình và những người thương yêu
+              Gửi đến gia đình
+              <br /> Cùng những người thương yêu
             </SectionEyebrow>
             <p className="letter-body">{weddingContent.invitationMessage}</p>
             <div className="letter-signature">

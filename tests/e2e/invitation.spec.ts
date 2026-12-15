@@ -29,7 +29,7 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   const timer = await editorial.getByRole("timer").boundingBox();
   const cardSection = await card.boundingBox();
   const letter = await editorial
-    .getByText("Gửi đến gia đình và những người thương yêu", { exact: true })
+    .getByText("Gửi đến gia đình Cùng những người thương yêu", { exact: true })
     .boundingBox();
   expect(cardSection!.y).toBeGreaterThanOrEqual(timer!.y + timer!.height);
   expect(cardSection!.y + cardSection!.height).toBeLessThan(letter!.y);
