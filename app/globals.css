@@ -11,7 +11,7 @@
   --color-petal: 238 222 215;
   --color-ivory: 247 243 235;
   --color-paper: 255 253 248;
-  --color-invitation-beige: 229 212 191;
+  --color-invitation-beige: 231 218 196;
   --color-invitation-paper: 248 239 225;
   --color-champagne: 212 192 160;
   --color-gold: 112 82 51;
@@ -1022,7 +1022,7 @@ section[id] {
 .rsvp-form {
   display: grid;
   gap: 26px;
-  background: rgb(var(--color-invitation-paper));
+  background: rgb(var(--color-invitation-beige));
   padding: 40px;
 }
 .field-label {
