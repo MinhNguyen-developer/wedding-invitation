@@ -1,3 +1,4 @@
+import { BackgroundMusic } from "./background-music";
 import { InvitationSection } from "./invitation-section";
 import { PhotoGallery } from "./photo-gallery";
 import { RsvpForm } from "./rsvp-form";
@@ -18,6 +19,7 @@ export function WeddingInvitation({
       <a className="skip-link" href="#main-content">
         Bỏ qua điều hướng, đến nội dung chính
       </a>
+      <BackgroundMusic />
       <SiteNav />
       <InvitationMotion key={guestSlug} />
       <main id="main-content" tabIndex={-1}>
