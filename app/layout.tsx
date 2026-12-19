@@ -6,17 +6,21 @@ import "./globals.css";
 import "./invitation-fonts.css";
 import "./invitation-text.css";
 
-const shareTitle = "Thiệp mời đám cưới";
+const invitationTitle = "Thiệp mời đám cưới";
+const shareTitle = `${invitationTitle} · ${weddingContent.coupleNames}`;
 const shareDescription =
-  "Trân trọng mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
+  "Trân trọng kính mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
 const shareImage = {
-  url: weddingContent.gallery[0].publicUrl,
+  url: "/images/wedding-share.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
   alt: `Ảnh cưới của ${weddingContent.coupleNames}`,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wedding-minh-and-nhatha.vercel.app"),
-  title: shareTitle,
+  metadataBase: new URL("https://www.minhhawedding.online"),
+  title: invitationTitle,
   description: shareDescription,
   openGraph: {
     title: shareTitle,
