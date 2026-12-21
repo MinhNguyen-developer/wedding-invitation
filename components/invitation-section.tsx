@@ -10,7 +10,11 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
 
   return (
     <>
-      <section className="opening-stage" aria-label="Mở thiệp cưới">
+      <section
+        id="mo-thiep"
+        className="opening-stage"
+        aria-label="Mở thiệp cưới"
+      >
         <svg className="absolute" width="0" height="0" aria-hidden="true">
           <filter id="curtain-palette" colorInterpolationFilters="sRGB">
             {/* Normalize the poster's 218–248 luma range before mapping the

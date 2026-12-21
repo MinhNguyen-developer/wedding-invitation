@@ -58,7 +58,7 @@ test("the burgundy opening scrolls with the page and RSVP remains reachable", as
 
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: "RSVP", exact: true })
+    .getByRole("link", { name: "Xác nhận tham dự", exact: true })
     .click();
   await expect(
     page.getByLabel("Tên của quý khách", { exact: true }),
@@ -121,7 +121,7 @@ test.describe("without JavaScript", () => {
   test("shows both scenes, event details and native links without an empty animation runway", async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(
       page.getByRole("heading", { level: 1, name: weddingContent.coupleNames }),
     ).toBeVisible();
@@ -145,7 +145,7 @@ test.describe("without JavaScript", () => {
     ).toBeInViewport();
     await page
       .getByRole("navigation")
-      .getByRole("link", { name: "RSVP", exact: true })
+      .getByRole("link", { name: "Xác nhận tham dự", exact: true })
       .click();
     await expect(
       page.getByLabel("Tên của quý khách", { exact: true }),

@@ -15,7 +15,7 @@ test("guest sees validation and success states for RSVP", async ({ page }) => {
   await page.goto("/");
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: "RSVP", exact: true })
+    .getByRole("link", { name: "Xác nhận tham dự", exact: true })
     .click();
   await page.getByRole("button", { name: /Gửi phản hồi/ }).click();
   await expect(page.getByText("Vui lòng nhập họ và tên.")).toBeVisible();

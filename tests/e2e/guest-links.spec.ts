@@ -123,7 +123,7 @@ test.describe("persistent guest invitations", () => {
     await expect(page.locator('a[href^="/album"]')).toHaveCount(0);
     await page
       .getByRole("navigation")
-      .getByRole("link", { name: "Lời mời", exact: true })
+      .getByRole("link", { name: "Thư mời", exact: true })
       .click();
     await expect(page).toHaveURL(
       (url) => url.pathname === `/for/${slug}` && url.hash === "#loi-moi",
@@ -131,7 +131,7 @@ test.describe("persistent guest invitations", () => {
     await expect(guest).toBeVisible();
     await page
       .getByRole("navigation")
-      .getByRole("link", { name: "RSVP", exact: true })
+      .getByRole("link", { name: "Xác nhận tham dự", exact: true })
       .click();
     await expect(
       page.getByLabel("Tên của quý khách", { exact: true }),

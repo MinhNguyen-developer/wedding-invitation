@@ -12,7 +12,7 @@ test("invitation stays readable and RSVP stays reachable on a small phone", asyn
   ).toBeInViewport();
   await page
     .getByRole("navigation")
-    .getByRole("link", { name: "RSVP", exact: true })
+    .getByRole("link", { name: "Xác nhận tham dự", exact: true })
     .click();
   await expect(
     page.getByLabel("Tên của quý khách", { exact: true }),
