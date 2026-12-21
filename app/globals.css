@@ -539,6 +539,7 @@ section[id] {
 .letter-body {
   margin: 28px auto 0;
   max-width: 620px;
+  text-align: justify;
   white-space: pre-line;
   font-size: 1rem;
   line-height: 1.9;
