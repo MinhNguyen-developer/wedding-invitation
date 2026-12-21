@@ -25,6 +25,7 @@ test("the burgundy opening scrolls with the page and RSVP remains reachable", as
 }) => {
   await page.goto("/");
   const stage = page.getByRole("region", { name: "Mở thiệp cưới" });
+  await expect(stage).toHaveAttribute("data-curtain-visible", "");
   const title = stage.getByRole("heading", {
     level: 1,
     name: weddingContent.coupleNames,
@@ -127,7 +128,9 @@ test.describe("without JavaScript", () => {
     await expect(
       page.getByRole("region", { name: "Thiệp cưới của Quốc Minh và Nhật Hà" }),
     ).toBeVisible();
-    const opening = await page.locator("#loi-moi").boundingBox();
+    const opening = await page
+      .getByRole("region", { name: "Mở thiệp cưới" })
+      .boundingBox();
     expect(opening!.height).toBeLessThanOrEqual(
       await page.evaluate(() => window.innerHeight + 1),
     );

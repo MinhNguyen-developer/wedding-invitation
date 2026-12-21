@@ -5,7 +5,7 @@ import { useEffect, type ReactNode } from "react";
 
 export function InvitationMotion() {
   useEffect(() => {
-    const curtain = document.getElementById("loi-moi");
+    const curtain = document.querySelector(".opening-stage");
     const targets = document.querySelectorAll(
       "[data-text-motion]:not([data-text-revealed], .stage-content *)",
     );
