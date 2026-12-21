@@ -59,7 +59,9 @@ test("the burgundy opening scrolls with the page and RSVP remains reachable", as
     .getByRole("navigation")
     .getByRole("link", { name: "RSVP", exact: true })
     .click();
-  await expect(page.getByLabel("Họ và tên", { exact: true })).toBeInViewport();
+  await expect(
+    page.getByLabel("Tên của quý khách", { exact: true }),
+  ).toBeInViewport();
 });
 
 for (const viewport of [
@@ -74,7 +76,7 @@ for (const viewport of [
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize(viewport);
     await page.goto("/#rsvp");
-    const field = page.getByLabel("Họ và tên", { exact: true });
+    const field = page.getByLabel("Tên của quý khách", { exact: true });
     await expect(field).toBeInViewport();
     // Native smooth scrolling can still be settling when a field first enters view.
     await expect
@@ -134,15 +136,16 @@ test.describe("without JavaScript", () => {
       .getByRole("link", { name: "Địa điểm", exact: true })
       .click();
     await expect(page).toHaveURL(/#dia-diem$/);
+    await expect(page.locator("#dia-diem")).toBeInViewport();
     await expect(
-      page.locator("#dia-diem").getByText(weddingContent.venueName),
+      page.getByRole("link", { name: "Chỉ đường", exact: true }),
     ).toBeInViewport();
     await page
       .getByRole("navigation")
       .getByRole("link", { name: "RSVP", exact: true })
       .click();
     await expect(
-      page.getByLabel("Họ và tên", { exact: true }),
+      page.getByLabel("Tên của quý khách", { exact: true }),
     ).toBeInViewport();
   });
 });

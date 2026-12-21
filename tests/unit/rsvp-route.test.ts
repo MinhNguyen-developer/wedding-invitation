@@ -26,6 +26,7 @@ describe("POST /api/rsvp", () => {
 
     const response = await post({
       guestName: "Nguyễn Văn A",
+      invitedBy: "  Gia đình nhà gái  ",
       attendanceStatus: "attending",
       attendeeCount: 2,
       message: "Chúc mừng",
@@ -35,10 +36,11 @@ describe("POST /api/rsvp", () => {
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({
       ok: true,
-      message: "Cảm ơn bạn đã phản hồi lời mời.",
+      message: "Cảm ơn quý khách đã phản hồi.",
     });
     expect(appendRsvpResponse).toHaveBeenCalledWith({
       guestName: "Nguyễn Văn A",
+      invitedBy: "Gia đình nhà gái",
       attendanceStatus: "attending",
       attendeeCount: 2,
       message: "Chúc mừng",

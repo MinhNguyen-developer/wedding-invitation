@@ -51,11 +51,12 @@ export async function POST(request: Request) {
       attendanceStatus: parsed.data.attendanceStatus,
       attendeeCount: parsed.data.attendeeCount,
       message: parsed.data.message?.trim() ?? "",
+      invitedBy: parsed.data.invitedBy ?? "",
     });
 
     console.info("RSVP submission written to Google Sheets.");
     return NextResponse.json(
-      { ok: true, message: "Cảm ơn bạn đã phản hồi lời mời." },
+      { ok: true, message: "Cảm ơn quý khách đã phản hồi." },
       { status: 201 },
     );
   } catch (e) {

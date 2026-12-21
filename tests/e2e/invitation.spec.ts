@@ -17,8 +17,12 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   });
   const venue = card.locator("#dia-diem");
   await expect(
-    card.getByText(weddingContent.weddingTime, { exact: true }),
-  ).toBeVisible();
+    card.getByRole("heading", {
+      name: `Hôn lễ tổ chức vào lúc ${weddingContent.weddingTime}`,
+    }),
+  ).toBeAttached();
+  const cardImage = card.locator(".wedding-card-image");
+  await expect(cardImage).toHaveAttribute("src", /(?:%2F|\/)1\.png/);
   await expect(card.getByText(weddingContent.weddingDate)).toBeVisible();
   await expect(
     venue.getByText(`tại ${weddingContent.venueHall}`, { exact: true }),
@@ -34,8 +38,7 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   expect(cardSection!.y).toBeGreaterThanOrEqual(timer!.y + timer!.height);
   expect(cardSection!.y + cardSection!.height).toBeLessThan(letter!.y);
 
-  const address = await venueAddress.boundingBox();
-  const directions = venue.getByRole("link", {
+  const directions = card.getByRole("link", {
     name: "Chỉ đường",
     exact: true,
   });
@@ -43,16 +46,14 @@ test("guest can read the wedding card and venue details", async ({ page }) => {
   await expect(directions).toHaveAttribute("href", weddingContent.venueMapUrl);
   await expect(directions).toHaveAttribute("target", "_blank");
   const directionsBox = await directions.boundingBox();
-  expect(directionsBox!.y).toBeGreaterThan(address!.y + address!.height);
+  const imageBox = await cardImage.boundingBox();
+  expect(directionsBox!.y).toBeGreaterThan(imageBox!.y + imageBox!.height);
   for (const [label, father, mother] of [
     ["Nhà trai", "Ông Nguyễn Quốc Việt", "Bà Nguyễn Thu Chinh"],
     ["Nhà gái", "Ông Nguyễn Minh Quang", "Bà Lê Thu Hằng"],
   ]) {
     const family = card.getByText(label, { exact: true });
     await expect(family).toBeVisible();
-    expect((await family.boundingBox())!.y).toBeGreaterThan(
-      directionsBox!.y + directionsBox!.height,
-    );
     const column = family.locator("..");
     await expect(column.getByText(father, { exact: true })).toBeVisible();
     await expect(column.getByText(mother, { exact: true })).toBeVisible();

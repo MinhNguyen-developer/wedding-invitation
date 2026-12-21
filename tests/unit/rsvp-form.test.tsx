@@ -17,7 +17,10 @@ const response = (ok: boolean, message: string) =>
 async function enterName() {
   const user = userEvent.setup();
   renderWithProviders(<RsvpForm />);
-  await user.type(screen.getByLabelText("Họ và tên"), "Nguyễn Minh Anh");
+  await user.type(
+    screen.getByLabelText("Tên của quý khách"),
+    "Nguyễn Minh Anh",
+  );
   return user;
 }
 
@@ -27,28 +30,36 @@ describe("RsvpForm", () => {
     const { rerender } = renderWithProviders(<WeddingInvitation />);
     expect(
       screen.getByText(
-        "Sự xác nhận của bạn giúp gia đình chuẩn bị tiếp đón thêm chu đáo.",
+        "Sự xác nhận của bạn giúp gia đình hai bên chuẩn bị tiếp đón thêm chu đáo.",
       ),
     ).toBeInTheDocument();
-    await user.type(screen.getByLabelText("Họ và tên"), "Tên ở thiệp chung");
+    await user.type(
+      screen.getByLabelText("Tên của quý khách"),
+      "Tên ở thiệp chung",
+    );
     rerender(<WeddingInvitation guestName="general" guestSlug="general" />);
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("general");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue("general");
     rerender(
       <WeddingInvitation guestName="bạn Hoàng Anh" guestSlug="ban-hoang-anh" />,
     );
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("bạn Hoàng Anh");
-    await user.clear(screen.getByLabelText("Họ và tên"));
-    await user.type(screen.getByLabelText("Họ và tên"), "Tên đã chỉnh sửa");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
+      "bạn Hoàng Anh",
+    );
+    await user.clear(screen.getByLabelText("Tên của quý khách"));
+    await user.type(
+      screen.getByLabelText("Tên của quý khách"),
+      "Tên đã chỉnh sửa",
+    );
     expect(
       screen.getByText(
-        "Sự xác nhận của bạn Hoàng Anh giúp gia đình chuẩn bị tiếp đón thêm chu đáo.",
+        "Sự xác nhận của bạn Hoàng Anh giúp gia đình hai bên chuẩn bị tiếp đón thêm chu đáo.",
       ),
     ).toBeInTheDocument();
     rerender(<WeddingInvitation guestName="cô Hằng" guestSlug="co-hang" />);
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("cô Hằng");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue("cô Hằng");
     expect(
       screen.getByText(
-        "Sự xác nhận của cô Hằng giúp gia đình chuẩn bị tiếp đón thêm chu đáo.",
+        "Sự xác nhận của cô Hằng giúp gia đình hai bên chuẩn bị tiếp đón thêm chu đáo.",
       ),
     ).toBeInTheDocument();
   });
@@ -57,20 +68,24 @@ describe("RsvpForm", () => {
     fetchMock.mockResolvedValue(response(true, "Đã nhận phản hồi của bạn."));
     const user = userEvent.setup();
     renderWithProviders(<RsvpForm initialGuestName="bạn Hoàng Anh" />);
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("bạn Hoàng Anh");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
+      "bạn Hoàng Anh",
+    );
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
     await screen.findByRole("status");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).guestName).toBe(
       "bạn Hoàng Anh",
     );
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("bạn Hoàng Anh");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
+      "bạn Hoàng Anh",
+    );
   });
 
   it("allows editing a prefilled name and retains that edit if submission fails", async () => {
     fetchMock.mockResolvedValue(response(false, "Vui lòng thử lại sau."));
     const user = userEvent.setup();
     renderWithProviders(<RsvpForm initialGuestName="cô Hằng" />);
-    const name = screen.getByLabelText("Họ và tên");
+    const name = screen.getByLabelText("Tên của quý khách");
     await user.clear(name);
     await user.type(name, "Nguyễn Thị Hằng");
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
@@ -88,18 +103,24 @@ describe("RsvpForm", () => {
     expect(
       await screen.findByText("Vui lòng nhập họ và tên."),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Họ và tên")).toHaveFocus();
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveFocus();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("sends the selected attendee count and confirms success", async () => {
+  it("sends the inviter and includes the guest in the total attendee count", async () => {
     fetchMock.mockResolvedValue(response(true, "Đã nhận phản hồi của bạn."));
     const user = await enterName();
-    const count = screen.getByLabelText(/Số lượng người tham dự/);
+    const count = screen.getByLabelText("Số lượng người đi cùng");
+    expect(count).toHaveValue(0);
+    const family = screen.getByRole("combobox", {
+      name: "Quý khách là khách mời của gia đình:",
+    });
+    expect(family).toHaveValue("");
+    await user.selectOptions(family, "Nhà trai");
     await user.clear(count);
     await user.type(count, "2");
     await user.type(
-      screen.getByLabelText("Lời nhắn yêu thương"),
+      screen.getByLabelText("Lời nhắn yêu thương tới cô dâu & chú rể"),
       "Chúc hai bạn hạnh phúc!",
     );
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
@@ -109,20 +130,22 @@ describe("RsvpForm", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
       guestName: "Nguyễn Minh Anh",
       attendanceStatus: "attending",
-      attendeeCount: 2,
+      attendeeCount: 3,
+      invitedBy: "Nhà trai",
       message: "Chúc hai bạn hạnh phúc!",
     });
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue("");
+    expect(family).toHaveValue("");
   });
 
   it("submits zero attendees when the guest cannot attend", async () => {
     fetchMock.mockResolvedValue(response(true, "Đã nhận phản hồi của bạn."));
     const user = await enterName();
     await user.click(
-      screen.getByRole("radio", { name: "Rất tiếc, mình không tham dự" }),
+      screen.getByRole("radio", { name: "Rất tiếc, tôi không thể tham dự" }),
     );
     expect(
-      screen.queryByLabelText(/Số lượng người tham dự/),
+      screen.queryByLabelText("Số lượng người đi cùng"),
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
     await screen.findByRole("status");
@@ -141,7 +164,9 @@ describe("RsvpForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Vui lòng thử lại sau.",
     );
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("Nguyễn Minh Anh");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
+      "Nguyễn Minh Anh",
+    );
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
     expect(await screen.findByRole("status")).toHaveTextContent(
       "Đã gửi thành công.",
@@ -155,7 +180,9 @@ describe("RsvpForm", () => {
     await waitFor(() =>
       expect(screen.getByRole("alert")).toHaveTextContent("kiểm tra kết nối"),
     );
-    expect(screen.getByLabelText("Họ và tên")).toHaveValue("Nguyễn Minh Anh");
+    expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
+      "Nguyễn Minh Anh",
+    );
     expect(screen.getByRole("button", { name: "Gửi phản hồi" })).toBeEnabled();
   });
 });

@@ -109,17 +109,17 @@ test.describe("persistent guest invitations", () => {
       .getByRole("region", { name: "Mở thiệp cưới" })
       .getByText(name, { exact: true });
     await expect(guest).toBeVisible();
-    await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-      name,
-    );
+    await expect(
+      page.getByLabel("Tên của quý khách", { exact: true }),
+    ).toHaveValue(name);
     await page.screenshot({
       path: testInfo.outputPath("personal-invitation.png"),
     });
     await page.reload();
     await expect(guest).toBeVisible();
-    await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-      name,
-    );
+    await expect(
+      page.getByLabel("Tên của quý khách", { exact: true }),
+    ).toHaveValue(name);
     await expect(page.locator('a[href^="/album"]')).toHaveCount(0);
     await page
       .getByRole("navigation")
@@ -133,9 +133,9 @@ test.describe("persistent guest invitations", () => {
       .getByRole("navigation")
       .getByRole("link", { name: "RSVP", exact: true })
       .click();
-    await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-      name,
-    );
+    await expect(
+      page.getByLabel("Tên của quý khách", { exact: true }),
+    ).toHaveValue(name);
     await page.route("**/api/rsvp", (route) =>
       route.fulfill({
         status: 201,
@@ -154,9 +154,9 @@ test.describe("persistent guest invitations", () => {
     await expect(
       page.getByText("Đã nhận phản hồi của bạn.", { exact: true }),
     ).toBeVisible();
-    await expect(page.getByLabel("Họ và tên", { exact: true })).toHaveValue(
-      name,
-    );
+    await expect(
+      page.getByLabel("Tên của quý khách", { exact: true }),
+    ).toHaveValue(name);
   });
 
   test("concurrent similar names never open each other's invitations", async ({

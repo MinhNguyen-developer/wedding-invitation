@@ -30,9 +30,10 @@ export const weddingContent = {
   weddingTime: "10:30",
   countdownTarget: "2027-01-23T10:30:00+07:00",
   schedule: [
-    { time: "10:30", activity: "Hoạt động photobooth", icon: "camera" },
-    { time: "11:15", activity: "Nghi lễ kết đôi", icon: "ceremony" },
-    { time: "11:30", activity: "Bắt đầu tiệc", icon: "meal" },
+    { time: "10:30", activity: "Chụp ảnh photobooth" },
+    { time: "10:45", activity: "Check-in cùng Minh & Hà" },
+    { time: "11:15", activity: "Nghi lễ kết đôi" },
+    { time: "11:30", activity: "Bắt đầu tiệc cưới" },
   ] as const,
   venueName: "Promes Center",
   venueHall: "Sảnh Marigold tầng 1",

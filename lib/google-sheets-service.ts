@@ -3,7 +3,7 @@ import type { RsvpRequest } from "./rsvp-schema";
 
 type GoogleSheetsRsvp = Pick<
   RsvpRequest,
-  "guestName" | "attendanceStatus" | "attendeeCount" | "message"
+  "guestName" | "attendanceStatus" | "attendeeCount" | "message" | "invitedBy"
 >;
 
 const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
@@ -90,7 +90,7 @@ export async function appendRsvpResponse(input: GoogleSheetsRsvp) {
 
   await sheets.spreadsheets.values.append({
     spreadsheetId,
-    range: getSheetRange(sheetName),
+    range: getSheetRange(sheetName, "A:F"),
     valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",
     requestBody: {
@@ -103,6 +103,7 @@ export async function appendRsvpResponse(input: GoogleSheetsRsvp) {
             : "Rất tiếc, mình không tham dự",
           input.attendeeCount,
           input.message?.trim() ?? "",
+          input.invitedBy ?? "",
         ],
       ],
     },

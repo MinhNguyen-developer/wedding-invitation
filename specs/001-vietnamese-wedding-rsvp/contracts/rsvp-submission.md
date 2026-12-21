@@ -22,13 +22,13 @@ Define the guest-facing submission interface for saving RSVP responses. Guests c
 
 ## Fields
 
-| Field | Type | Required | Rules |
-|---|---|---|---|
-| `guestName` | string | Yes | Trimmed value must not be blank |
-| `attendanceStatus` | string | Yes | Must be `attending` or `not_attending` |
-| `attendeeCount` | number | Yes when attending | Whole number from 1 through configured event limit |
-| `message` | string | No | Optional wedding wish; must preserve Vietnamese text |
-| `website` | string | No | Honeypot field; normal guests leave this blank |
+| Field              | Type   | Required           | Rules                                                |
+| ------------------ | ------ | ------------------ | ---------------------------------------------------- |
+| `guestName`        | string | Yes                | Trimmed value must not be blank                      |
+| `attendanceStatus` | string | Yes                | Must be `attending` or `not_attending`               |
+| `attendeeCount`    | number | Yes when attending | Whole number from 1 through configured event limit   |
+| `message`          | string | No                 | Optional wedding wish; must preserve Vietnamese text |
+| `website`          | string | No                 | Honeypot field; normal guests leave this blank       |
 
 ## Successful Response
 
@@ -37,7 +37,7 @@ Status: `201 Created`
 ```json
 {
   "ok": true,
-  "message": "Cảm ơn bạn đã phản hồi lời mời."
+  "message": "Cảm ơn quý khách đã phản hồi."
 }
 ```
 
@@ -88,10 +88,10 @@ Status: `503 Service Unavailable`
 
 ## Persistence Mapping
 
-| Request Field | Saved RSVP Field |
-|---|---|
-| `guestName` | Guest name |
-| `attendanceStatus` | Attendance choice |
-| `attendeeCount` | Attendee count |
-| `message` | Optional message |
-| Server-generated timestamp | Submission time |
+| Request Field              | Saved RSVP Field  |
+| -------------------------- | ----------------- |
+| `guestName`                | Guest name        |
+| `attendanceStatus`         | Attendance choice |
+| `attendeeCount`            | Attendee count    |
+| `message`                  | Optional message  |
+| Server-generated timestamp | Submission time   |

@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { PrimaryButton, SectionEyebrow, TextArea, TextInput } from "./ui";
 import {
   rsvpRequestSchema,
@@ -20,6 +20,7 @@ export function RsvpForm({
   const [result, setResult] = useState<RsvpResponse | null>(null);
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setValue,
@@ -29,6 +30,7 @@ export function RsvpForm({
     resolver: zodResolver(rsvpRequestSchema),
     defaultValues: {
       guestName: initialGuestName,
+      invitedBy: "",
       attendanceStatus: "attending",
       attendeeCount: 1,
       message: "",
@@ -37,6 +39,7 @@ export function RsvpForm({
   });
   const attendanceStatus = watch("attendanceStatus");
   const attendanceField = register("attendanceStatus");
+  const invitedByError = errors.invitedBy?.message;
 
   async function onSubmit(values: RsvpRequest) {
     setResult(null);
@@ -57,6 +60,7 @@ export function RsvpForm({
       if (body.ok) {
         reset({
           guestName: initialGuestName,
+          invitedBy: "",
           attendanceStatus: "attending",
           attendeeCount: 1,
           message: "",
@@ -78,19 +82,13 @@ export function RsvpForm({
         <div className="rsvp-intro">
           <SectionEyebrow>Xác nhận tham dự</SectionEyebrow>
           <h2 id="rsvp-title" className="section-title" data-text-motion="up">
-            Hẹn bạn
+            Hẹn quý khách
             <br />
             <em>trong ngày vui.</em>
           </h2>
           <p className="section-copy" data-text-motion="up">
-            Sự xác nhận của {initialGuestName || "bạn"} giúp gia đình chuẩn bị
-            tiếp đón thêm chu đáo.
-          </p>
-          <p className="rsvp-date" data-text-motion="up">
-            {weddingContent.weddingDate}
-            <span>
-              {weddingContent.weddingTime} · {weddingContent.venueName}
-            </span>
+            Sự xác nhận của {initialGuestName || "bạn"} giúp gia đình hai bên
+            chuẩn bị tiếp đón thêm chu đáo.
           </p>
         </div>
 
@@ -109,12 +107,47 @@ export function RsvpForm({
           />
 
           <TextInput
-            label="Họ và tên"
+            label="Tên của quý khách"
             placeholder="Nguyễn Văn A"
             autoComplete="name"
             error={errors.guestName?.message}
             {...register("guestName")}
           />
+
+          <div className="field-label">
+            <label htmlFor="invitedBy">
+              Quý khách là khách mời của gia đình:
+            </label>
+            <div className="rsvp-family-select-wrap">
+              <select
+                id="invitedBy"
+                className="form-control rsvp-family-select"
+                aria-invalid={Boolean(invitedByError)}
+                aria-describedby={
+                  invitedByError
+                    ? "invitedBy-help invitedBy-error"
+                    : "invitedBy-help"
+                }
+                {...register("invitedBy")}
+              >
+                <option value="">Chọn gia đình</option>
+                {weddingContent.families.map(({ label }) => (
+                  <option key={label} value={label}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown size={18} aria-hidden="true" />
+            </div>
+            <span id="invitedBy-help" className="field-helper">
+              Không bắt buộc
+            </span>
+            {invitedByError ? (
+              <p id="invitedBy-error" role="alert" className="field-error">
+                {invitedByError}
+              </p>
+            ) : null}
+          </div>
 
           <fieldset
             className="grid gap-3"
@@ -123,7 +156,7 @@ export function RsvpForm({
             }
           >
             <legend className="text-sm font-semibold text-ink">
-              Bạn có tham dự không?
+              Quý khách sẽ tham dự chứ?
             </legend>
             <div className="attendance-options">
               <label className="attendance-option">
@@ -138,7 +171,7 @@ export function RsvpForm({
                   }}
                 />
                 <span className="text-sm font-medium leading-5 text-ink">
-                  Có, mình sẽ tham dự
+                  Có, tôi sẽ tham dự
                 </span>
               </label>
               <label className="attendance-option">
@@ -153,7 +186,7 @@ export function RsvpForm({
                   }}
                 />
                 <span className="text-sm font-medium leading-5 text-ink">
-                  Rất tiếc, mình không tham dự
+                  Rất tiếc, tôi không thể tham dự
                 </span>
               </label>
             </div>
@@ -169,20 +202,30 @@ export function RsvpForm({
           </fieldset>
 
           {attendanceStatus === "attending" ? (
-            <TextInput
-              label={`Số lượng người tham dự (tối đa ${weddingContent.attendeeLimit})`}
-              helperText="Tính cả bạn trong số lượng này."
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={weddingContent.attendeeLimit}
-              error={errors.attendeeCount?.message}
-              {...register("attendeeCount")}
+            <Controller
+              control={control}
+              name="attendeeCount"
+              render={({ field }) => (
+                <TextInput
+                  label="Số lượng người đi cùng"
+                  helperText="Không tính quý khách."
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={weddingContent.attendeeLimit - 1}
+                  error={errors.attendeeCount?.message}
+                  {...field}
+                  value={Number.isNaN(field.value) ? "" : field.value - 1}
+                  onChange={(event) =>
+                    field.onChange(event.target.valueAsNumber + 1)
+                  }
+                />
+              )}
             />
           ) : null}
 
           <TextArea
-            label="Lời nhắn yêu thương"
+            label="Lời nhắn yêu thương tới cô dâu & chú rể"
             placeholder="Gửi đôi lời chúc đến Minh và Hà..."
             helperText="Không bắt buộc"
             error={errors.message?.message}

@@ -1,3 +1,7 @@
+:root {
+  --invitation-text-reveal-duration: 1s;
+}
+
 #main-content,
 .site-footer {
   --font-display: "Lora", Georgia, serif;
@@ -30,7 +34,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .stage-content [data-text-motion],
   [data-text-revealed] {
-    animation: invitation-text-reveal 1s ease;
+    animation: invitation-text-reveal var(--invitation-text-reveal-duration)
+      ease;
   }
 
   .stage-content [data-text-motion="pulse"] {

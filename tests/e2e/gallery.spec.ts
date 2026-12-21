@@ -35,9 +35,10 @@ test("the wedding timeline follows the photo gallery in chronological order", as
   const timeline = page.getByRole("region", { name: "Lịch trình ngày cưới" });
   await expect(timeline).toBeVisible();
   await expect(timeline.getByRole("listitem")).toHaveText([
-    /^10:30\s*Hoạt động photobooth$/,
+    /^10:30\s*Chụp ảnh photobooth$/,
+    /^10:45\s*Check-in cùng Minh & Hà$/,
     /^11:15\s*Nghi lễ kết đôi$/,
-    /^11:30\s*Bắt đầu tiệc mặn$/,
+    /^11:30\s*Bắt đầu tiệc cưới$/,
   ]);
   await expect(page.locator("#album + #lich-trinh")).toBeVisible();
 });

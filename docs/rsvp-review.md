@@ -7,11 +7,13 @@ The website keeps its custom RSVP form and server-side validation. The `/api/rsv
 1. In Google Cloud Console, create or select a project and enable the **Google Sheets API**.
 2. Create a service account in **IAM & Admin → Service Accounts** and create a JSON key for it.
 3. Open the target spreadsheet and share it with the service account's `client_email`, granting **Editor** access. Keep general access restricted; guests do not need spreadsheet access.
-4. Create a dedicated tab named `RSVP` and add this header row in columns A–E:
+4. Create a dedicated tab named `RSVP` and add this header row in columns A–F:
 
-   | A | B | C | D | E |
-   | --- | --- | --- | --- | --- |
-   | Thời gian gửi (GMT+7) | Họ và tên | Trạng thái tham dự | Số khách | Lời nhắn |
+   | A                     | B         | C                  | D        | E        | F                             |
+   | --------------------- | --------- | ------------------ | -------- | -------- | ----------------------------- |
+   | Thời gian gửi (GMT+7) | Họ và tên | Trạng thái tham dự | Số khách | Lời nhắn | Quý khách là khách mời của ai |
+
+   For an existing RSVP tab, add the new heading in F1. Column D still stores the total number of attendees, including the guest submitting the form.
 
 5. Copy the spreadsheet ID from its URL. It is the value between `/d/` and `/edit`.
 6. Set these server-only variables in `.env.local` and in the Vercel project environment:

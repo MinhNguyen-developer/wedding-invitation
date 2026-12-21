@@ -11,7 +11,7 @@
   --color-petal: 238 222 215;
   --color-ivory: 247 243 235;
   --color-paper: 255 253 248;
-  --color-invitation-beige: 231 218 196;
+  --color-invitation-beige: 245 243 235;
   --color-invitation-paper: 248 239 225;
   --color-champagne: 212 192 160;
   --color-gold: 112 82 51;
@@ -788,178 +788,86 @@ section[id] {
     rgb(var(--color-burgundy));
 }
 .wedding-card {
-  --wedding-card-small-text-size: 0.75rem;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: clamp(28px, 4.5vw, 48px);
   width: min(100%, 580px);
-  aspect-ratio: 4 / 5;
   margin-inline: auto;
-  padding: clamp(52px, 8vw, 88px) clamp(28px, 8vw, 76px) clamp(52px, 8vw, 88px);
-  background: rgb(var(--color-invitation-paper))
-    url("/images/wedding-card/embossed-paper.webp") center / 100% 100% no-repeat;
-  background-blend-mode: multiply;
-  box-shadow: 0 24px 55px rgb(var(--color-ink) / 0.19);
-  font-family: var(--font-display);
   text-align: center;
 }
-.wedding-card-ceremony h2 {
-  font-size: clamp(1.125rem, 2.6vw, 1.5rem);
-  line-height: 1.3;
+.wedding-card-artwork {
+  position: relative;
 }
-.wedding-card-date {
-  margin-top: 12px;
-  color: rgb(var(--color-burgundy));
-  font-size: clamp(1.375rem, 3.4vw, 2rem);
-  line-height: 1.2;
-  text-wrap: balance;
+.wedding-card-image {
+  display: block;
+  width: 100%;
+  box-shadow: 0 24px 55px rgb(var(--color-ink) / 0.19);
+}
+.wedding-card-venue-anchor {
+  position: absolute;
+  inset: 73% 0 auto;
+  height: 1px;
 }
 .wedding-card-venue {
-  margin-top: clamp(24px, 5vw, 48px);
-  font-size: 1.125rem;
-}
-.wedding-card-venue-name {
-  margin-top: 4px;
-  color: rgb(var(--color-burgundy));
-  font-size: clamp(1.875rem, 5vw, 3.25rem);
-  line-height: 1.15;
-}
-.wedding-card-venue address {
-  margin-top: 10px;
-  font-size: clamp(0.875rem, 2.2vw, 1.125rem);
-  text-wrap: balance;
+  margin-top: 18px;
 }
 .primary-button.wedding-card-directions {
-  min-height: 30px;
-  gap: 6px;
-  margin-top: 16px;
-  padding: 4px 10px;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgb(var(--color-paper) / 0.65);
   border-radius: 6px;
   font-family: var(--font-sans);
-  font-size: var(--wedding-card-small-text-size);
-  line-height: 1rem;
+  font-size: 0.875rem;
 }
-.wedding-card-families {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 3vw, 28px);
-  margin: 0;
-  padding-top: clamp(14px, 3vw, 24px);
-  border-top: 1px solid rgb(var(--color-gold) / 0.25);
-}
-.wedding-card-families dt {
-  color: rgb(var(--color-burgundy));
-  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-}
-.wedding-card-families dd {
-  margin: 4px 0 0;
-  font-size: clamp(0.875rem, 2vw, 1.0625rem);
-  text-wrap: balance;
+.wedding-card-directions:focus-visible {
+  outline-color: rgb(var(--color-paper));
 }
 
-@media (max-width: 767px) {
-  .wedding-card-weekday {
-    display: block;
-  }
-  .wedding-card-weekday,
-  .wedding-card-families dt,
-  .wedding-card-families dd {
-    font-size: var(--wedding-card-small-text-size);
-  }
-  .wedding-card-families {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 6px;
-    margin-inline: -6px;
-  }
-  .wedding-card-families > div {
-    flex: 1 0 max-content;
-  }
-  .wedding-card-families dd {
-    white-space: nowrap;
-  }
-  .wedding-card-date-comma {
-    display: none;
-  }
-  .wedding-card-calendar-date {
-    display: block;
-    margin-top: 4px;
-    font-size: clamp(1rem, 5vw, 1.375rem);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-}
-
-.wedding-timeline {
-  padding-block: clamp(56px, 8vw, 104px);
-}
-.wedding-timeline .section-title {
-  text-align: center;
-  font-size: clamp(2rem, 5vw, 3.75rem);
-}
-.wedding-timeline-list {
+/* .wedding-timeline {
+  padding-block: clamp(40px, 7vw, 88px);
+} */
+.wedding-timeline-artwork {
   position: relative;
   isolation: isolate;
-  display: grid;
-  gap: clamp(24px, 4vw, 40px);
-  width: min(100%, 640px);
-  margin: clamp(32px, 5vw, 48px) auto 0;
-  padding: 0;
-  list-style: none;
+  overflow: clip;
+  width: min(100%, 620px);
+  margin-inline: auto;
 }
-.wedding-timeline-list::before {
+.wedding-timeline-image {
+  display: block;
+  width: 100%;
+}
+.wedding-timeline-cutout,
+.wedding-timeline-detail,
+.wedding-timeline-paper,
+.wedding-timeline-cutout img {
   position: absolute;
-  z-index: -1;
-  inset: 24px auto 24px 24px;
-  width: 1px;
-  background: rgb(var(--color-gold) / 0.35);
-  content: "";
 }
-.wedding-timeline-event {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 3vw, 28px);
+.wedding-timeline-detail,
+.wedding-timeline-paper {
+  inset: 0;
+  overflow: hidden;
 }
-.wedding-timeline-marker {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgb(var(--color-gold) / 0.3);
-  border-radius: 50%;
-  background: rgb(var(--color-invitation-paper));
-  color: rgb(var(--color-burgundy));
+.wedding-timeline-detail {
+  z-index: 1;
 }
-.wedding-timeline-details time {
-  color: rgb(var(--color-burgundy));
-  font-size: 0.875rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.wedding-timeline-cutout img {
+  max-width: none;
+  visibility: hidden;
 }
-.wedding-timeline-details p {
-  margin-top: 4px;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.8vw, 1.75rem);
-  line-height: 1.25;
-}
-@media (min-width: 640px) {
-  .wedding-timeline-list::before {
-    left: 50%;
+
+@media (prefers-reduced-motion: no-preference) {
+  .wedding-timeline-detail[data-text-revealed] img,
+  .wedding-timeline-detail[data-text-revealed] + .wedding-timeline-paper img {
+    animation: wedding-timeline-cutout var(--invitation-text-reveal-duration)
+      step-end;
   }
-  .wedding-timeline-event {
-    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
-  }
-  .wedding-timeline-marker {
-    grid-area: 1 / 2;
-  }
-  .wedding-timeline-details {
-    grid-area: 1 / 3;
-  }
-  .wedding-timeline-event:nth-child(odd) .wedding-timeline-details {
-    grid-column: 1;
-    text-align: right;
+
+  @keyframes wedding-timeline-cutout {
+    from {
+      visibility: visible;
+    }
+    to {
+      visibility: hidden;
+    }
   }
 }
 
@@ -1087,6 +995,66 @@ textarea.form-control {
   min-height: 125px;
   resize: vertical;
 }
+.rsvp-family-select-wrap {
+  position: relative;
+}
+.rsvp-family-select {
+  appearance: none;
+  padding-inline-end: 42px;
+  cursor: pointer;
+}
+.rsvp-family-select:has(option[value=""]:checked) {
+  color: rgb(var(--color-muted));
+}
+.rsvp-family-select-wrap svg {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 14px;
+  transform: translateY(-50%);
+  color: rgb(var(--color-burgundy));
+  pointer-events: none;
+}
+@supports selector(::picker(select)) {
+  .rsvp-family-select,
+  .rsvp-family-select::picker(select) {
+    appearance: base-select;
+  }
+  .rsvp-family-select::picker-icon {
+    display: none;
+  }
+  .rsvp-family-select:open + svg {
+    transform: translateY(-50%) rotate(180deg);
+  }
+  .rsvp-family-select::picker(select) {
+    margin-block: 6px;
+    padding: 5px;
+    border: 1px solid rgb(var(--color-gold) / 0.35);
+    border-radius: 10px;
+    background: rgb(var(--color-invitation-beige));
+    color: rgb(var(--color-ink));
+    box-shadow: 0 8px 24px rgb(var(--color-ink) / 0.16);
+  }
+  .rsvp-family-select option {
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 6px;
+  }
+  .rsvp-family-select option:checked,
+  .rsvp-family-select option:hover,
+  .rsvp-family-select option:focus-visible {
+    background: rgb(var(--color-petal) / 0.55);
+    color: rgb(var(--color-burgundy));
+  }
+  .rsvp-family-select option:focus-visible {
+    outline-offset: -2px;
+  }
+  .rsvp-family-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: rgb(var(--color-burgundy));
+  }
+}
 .field-helper {
   color: rgb(var(--color-muted));
   font-size: 0.8125rem;
@@ -1128,6 +1096,9 @@ textarea.form-control {
   flex-shrink: 0;
   accent-color: rgb(var(--color-burgundy));
 }
+.rsvp-form :is(.form-control, .attendance-option) {
+  border-radius: 10px;
+}
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -1161,6 +1132,7 @@ textarea.form-control {
   gap: 10px;
   padding: 14px;
   border: 1px solid currentColor;
+  border-radius: 10px;
   font-size: 0.875rem;
   line-height: 1.7;
 }
