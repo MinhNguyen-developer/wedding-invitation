@@ -17,7 +17,7 @@ it("keeps the wedding image and adds the recipient to the link preview", async (
   const site = "https://www.minhhawedding.online";
   const title = "Thiệp mời đám cưới · Quốc Minh & Nhật Hà";
   const description =
-    "Trân trọng kính mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
+    "Trân trọng kính mời quý khách đến chung vui cùng Quốc Minh và Nhật Hà.";
   const images = [{ url: new URL("/images/wedding-share.jpg", site) }];
   const openGraph = {
     title,

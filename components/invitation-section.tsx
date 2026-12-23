@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { EditorialPortrait } from "./editorial-portrait";
+import Image from "next/image";
 import { SectionEyebrow } from "./ui";
 import { WeddingCardSection } from "./wedding-card-section";
 import { WeddingCountdown } from "./wedding-countdown";
@@ -62,7 +62,7 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
           </h1>
           <a
             className="stage-scroll"
-            href="#thiep-cuoi"
+            href="#loi-moi"
             aria-label="Khám phá lời mời"
           >
             <span>Cuộn để mở lời hẹn</span>
@@ -83,13 +83,14 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
           </div> */}
           <div className="editorial-cover">
             <div className="cover-portrait">
-              <figure className="cover-figure">
-                <EditorialPortrait photo={weddingContent.mainPageImages[1]} />
-                <figcaption data-text-motion="up">
-                  <span>Mình cùng viết tiếp</span>
-                  <span>Một câu chuyện yêu thương</span>
-                </figcaption>
-              </figure>
+              <Image
+                src="/images/pre-wedding/ảnh-bìa.png"
+                width={1240}
+                height={1860}
+                sizes="(min-width: 540px) 500px, calc(100vw - 40px)"
+                alt="Quốc Minh và Nhật Hà trên ảnh cưới Save The Date"
+                priority
+              />
               <h2 className="cover-countdown-heading" data-text-motion="up">
                 Từ bạn bè thành bạn đời sau:
               </h2>

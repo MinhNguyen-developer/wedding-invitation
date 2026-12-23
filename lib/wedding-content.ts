@@ -125,22 +125,4 @@ export const weddingContent = {
     ],
     GALLERY_STORAGE_PUBLIC_BASE_URL,
   ),
-  mainPageImages: createGalleryMediaItems([
-    {
-      localFallbackPath: "/images/pre-wedding/anh-bia.JPG",
-      storageObjectPath: "photo-01.jpg",
-      demoAltText: "Ảnh demo: cặp đôi trong lễ cưới ngoài trời",
-      altText: "Minh và Hà trong khoảnh khắc tiền cưới dưới nắng chiều",
-      caption: "Ngày nắng dịu",
-      displayOrder: 1,
-    },
-    {
-      storageObjectPath: "photo-01.jpg",
-      localFallbackPath: "/images/pre-wedding/anh-cong.JPG",
-      demoAltText: "Ảnh demo: cặp đôi trong lễ cưới ngoài trời",
-      altText: "Minh và Hà trong khoảnh khắc tiền cưới dưới nắng chiều",
-      caption: "Ngày nắng dịu",
-      displayOrder: 1,
-    },
-  ]),
 } as const;

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { weddingContent } from "../../lib/wedding-content";
 
-test("editorial anchor sits just below navigation without exposing the previous scene", async ({
+test("the invitation card anchor sits just below navigation", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -9,15 +9,15 @@ test("editorial anchor sits just below navigation without exposing the previous 
   await page.getByRole("link", { name: "Khám phá lời mời" }).click();
   await expect
     .poll(async () => {
-      const cover = await page.locator("#thiep-cuoi").boundingBox();
+      const card = await page.locator("#loi-moi").boundingBox();
       const nav = await page.getByRole("navigation").boundingBox();
-      return cover!.y - (nav!.y + nav!.height);
+      return card!.y - (nav!.y + nav!.height);
     })
     .toBeLessThanOrEqual(40);
-  const cover = await page.locator("#thiep-cuoi").boundingBox();
+  const card = await page.locator("#loi-moi").boundingBox();
   const nav = await page.getByRole("navigation").boundingBox();
-  expect(cover!.y - (nav!.y + nav!.height)).toBeGreaterThanOrEqual(0);
-  expect(cover!.y - (nav!.y + nav!.height)).toBeLessThanOrEqual(40);
+  expect(card!.y - (nav!.y + nav!.height)).toBeGreaterThanOrEqual(0);
+  expect(card!.y - (nav!.y + nav!.height)).toBeLessThanOrEqual(40);
 });
 
 test("the burgundy opening scrolls with the page and RSVP remains reachable", async ({

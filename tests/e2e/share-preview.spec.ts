@@ -19,7 +19,7 @@ for (const userAgent of ["Zalo", "facebookexternalhit/1.1", "Twitterbot/1.0"]) {
       `<meta property="og:title" content="${previewTitle}"`,
     );
     expect(head).toContain(
-      '<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng Quốc Minh và Nhật Hà."',
+      '<meta property="og:description" content="Trân trọng kính mời quý khách đến chung vui cùng Quốc Minh và Nhật Hà."',
     );
     expect(head).toContain(`<meta property="og:url" content="${site}"`);
     expect(head).toContain(`<meta property="og:image" content="${imageUrl}"`);

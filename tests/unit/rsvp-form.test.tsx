@@ -30,7 +30,7 @@ describe("RsvpForm", () => {
     const { rerender } = renderWithProviders(<WeddingInvitation />);
     expect(
       screen.getByText(
-        "Sự xác nhận của bạn giúp gia đình hai bên chuẩn bị tiếp đón thêm chu đáo.",
+        "Sự xác nhận của quý khách giúp gia đình hai bên chuẩn bị tiếp đón thêm chu đáo.",
       ),
     ).toBeInTheDocument();
     await user.type(

@@ -9,7 +9,7 @@ import "./invitation-text.css";
 const invitationTitle = "Thiệp mời đám cưới";
 const shareTitle = `${invitationTitle} · ${weddingContent.coupleNames}`;
 const shareDescription =
-  "Trân trọng kính mời bạn đến chung vui cùng Quốc Minh và Nhật Hà.";
+  "Trân trọng kính mời quý khách đến chung vui cùng Quốc Minh và Nhật Hà.";
 const shareImage = {
   url: "/images/wedding-share.jpg",
   width: 1200,

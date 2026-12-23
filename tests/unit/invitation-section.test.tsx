@@ -71,7 +71,7 @@ describe("InvitationSection", () => {
     ).not.toBeInTheDocument();
     expect(
       within(opening).getByRole("link", { name: "Khám phá lời mời" }),
-    ).toHaveAttribute("href", "#thiep-cuoi");
+    ).toHaveAttribute("href", "#loi-moi");
     expect(
       within(editorial).getByText(weddingContent.invitationMessage, {
         normalizer: (text) => text,
@@ -87,9 +87,9 @@ describe("InvitationSection", () => {
       const editorial = screen.getByRole("region", {
         name: "Thiệp cưới của Quốc Minh và Nhật Hà",
       });
-      const portrait = within(editorial)
-        .getByText("Mình cùng viết tiếp")
-        .closest("figure");
+      const portrait = within(editorial).getByRole("img", {
+        name: "Quốc Minh và Nhật Hà trên ảnh cưới Save The Date",
+      });
       const heading = within(editorial).getByRole("heading", {
         name: /^Từ bạn bè thành bạn đời/,
       });
@@ -97,7 +97,11 @@ describe("InvitationSection", () => {
         name: "Đếm ngược đến giờ cưới",
       });
 
-      expect(portrait?.nextElementSibling).toBe(heading);
+      expect(portrait).toHaveAttribute(
+        "src",
+        "/images/pre-wedding/ảnh-bìa.png",
+      );
+      expect(portrait.nextElementSibling).toBe(heading);
       expect(heading.nextElementSibling).toBe(timer);
       expect(timer).toHaveTextContent(
         /01\s*Ngày\s*02\s*Giờ\s*03\s*Phút\s*04\s*Giây/,

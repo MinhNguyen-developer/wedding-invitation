@@ -87,8 +87,8 @@ export function RsvpForm({
             <em>trong ngày vui.</em>
           </h2>
           <p className="section-copy" data-text-motion="up">
-            Sự xác nhận của {initialGuestName || "bạn"} giúp gia đình hai bên
-            chuẩn bị tiếp đón thêm chu đáo.
+            Sự xác nhận của {initialGuestName || "quý khách"} giúp gia đình hai
+            bên chuẩn bị tiếp đón thêm chu đáo.
           </p>
         </div>
 

@@ -30,7 +30,7 @@ export function WeddingInvitation({
       </main>
       <footer className="site-footer">
         <p className="footer-thanks" data-text-motion="up">
-          Có bạn, ngày vui thêm trọn vẹn.
+          Có quý khách, <br /> ngày vui thêm trọn vẹn.
         </p>
         <a className="footer-names" href="#loi-moi">
           {weddingContent.coupleNames}
