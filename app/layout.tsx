@@ -6,10 +6,10 @@ import "./globals.css";
 import "./invitation-fonts.css";
 import "./invitation-text.css";
 
-const invitationTitle = "Thiệp mời đám cưới";
+const invitationTitle = "Thư mời";
 const shareTitle = `${invitationTitle} · ${weddingContent.coupleNames}`;
 const shareDescription =
-  "Trân trọng kính mời quý khách đến chung vui cùng Quốc Minh và Nhật Hà.";
+  "Trân trọng kính mời quý khách đến chung vui cùng Minh và Hà.";
 const shareImage = {
   url: "/images/wedding-share.jpg",
   width: 1200,
