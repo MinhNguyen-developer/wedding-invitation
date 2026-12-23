@@ -44,7 +44,7 @@ export function InvitationSection({ guestName }: { guestName?: string }) {
         </svg>
         <div className="stage-content">
           <p className="stage-eyebrow" data-text-motion="up">
-            Trân trọng kính mời quý khách
+            Trân trọng kính mời {!guestName && "quý khách"}
           </p>
           {guestName ? (
             <p className="stage-guest-greeting" data-text-motion="up">
