@@ -10,6 +10,7 @@ import {
   type RsvpRequest,
   type RsvpResponse,
 } from "@/lib/rsvp-schema";
+import { weddingGoogleCalendarUrl } from "@/lib/wedding-calendar";
 import { weddingContent } from "@/lib/wedding-content";
 
 export function RsvpForm({
@@ -17,7 +18,9 @@ export function RsvpForm({
 }: {
   initialGuestName?: string;
 }) {
-  const [result, setResult] = useState<RsvpResponse | null>(null);
+  const [result, setResult] = useState<
+    (RsvpResponse & { attending?: boolean }) | null
+  >(null);
   const {
     register,
     control,
@@ -55,7 +58,10 @@ export function RsvpForm({
         }),
       });
       const body = (await response.json()) as RsvpResponse;
-      setResult(body);
+      setResult({
+        ...body,
+        attending: values.attendanceStatus === "attending",
+      });
 
       if (body.ok) {
         reset({
@@ -250,6 +256,30 @@ export function RsvpForm({
                 />
               )}
               <span>{result.message}</span>
+            </div>
+          ) : null}
+
+          {result?.ok && result.attending ? (
+            <div role="group" aria-labelledby="rsvp-calendar-title">
+              <p
+                id="rsvp-calendar-title"
+                className="text-sm font-semibold text-ink"
+              >
+                Thêm vào lịch
+              </p>
+              <div className="flex flex-wrap gap-x-5">
+                <a href="/lich-cuoi.ics" className="text-link">
+                  Lịch iPhone (.ics)
+                </a>
+                <a
+                  href={weddingGoogleCalendarUrl}
+                  className="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Calendar
+                </a>
+              </div>
             </div>
           ) : null}
 
