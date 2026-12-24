@@ -76,6 +76,9 @@ describe("RsvpForm", () => {
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).guestName).toBe(
       "bạn Hoàng Anh",
     );
+    expect(
+      screen.getByRole("group", { name: "Thêm vào lịch" }),
+    ).toBeInTheDocument();
     expect(screen.getByLabelText("Tên của quý khách")).toHaveValue(
       "bạn Hoàng Anh",
     );
@@ -90,6 +93,9 @@ describe("RsvpForm", () => {
     await user.type(name, "Nguyễn Thị Hằng");
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
     await screen.findByRole("alert");
+    expect(
+      screen.queryByRole("group", { name: "Thêm vào lịch" }),
+    ).not.toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).guestName).toBe(
       "Nguyễn Thị Hằng",
     );
@@ -149,6 +155,9 @@ describe("RsvpForm", () => {
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Gửi phản hồi" }));
     await screen.findByRole("status");
+    expect(
+      screen.queryByRole("group", { name: "Thêm vào lịch" }),
+    ).not.toBeInTheDocument();
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({
       attendanceStatus: "not_attending",
       attendeeCount: 0,
