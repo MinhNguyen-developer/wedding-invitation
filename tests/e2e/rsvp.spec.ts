@@ -1,9 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { devices, expect, test } from "@playwright/test";
+
+const googleCalendarPattern = "https://calendar.google.com/calendar/render?**";
 
 test("guest sees validation and can add the wedding to a calendar after RSVP", async ({
   page,
   request,
+  isMobile,
 }) => {
+  const openedCalendars: string[] = [];
+  await page.route(googleCalendarPattern, async (route) => {
+    openedCalendars.push(route.request().url());
+    await route.fulfill({ status: 204 });
+  });
   await page.route("**/api/rsvp", async (route) => {
     await route.fulfill({
       status: 201,
@@ -61,11 +69,21 @@ test("guest sees validation and can add the wedding to a calendar after RSVP", a
   );
   expect(googleUrl.searchParams.get("ctz")).toBe("Asia/Ho_Chi_Minh");
   expect(googleUrl.searchParams.get("location")).toContain("Promes Center");
+  // The mobile project uses a Pixel. A 204 from the calendar keeps the RSVP
+  // page visible while verifying the actual same-tab navigation.
+  await expect
+    .poll(() => openedCalendars)
+    .toEqual(isMobile ? [googleUrl.href] : []);
 });
 
 test("guest sees retry message when RSVP submission fails", async ({
   page,
 }) => {
+  const openedCalendars: string[] = [];
+  await page.route(googleCalendarPattern, async (route) => {
+    openedCalendars.push(route.request().url());
+    await route.fulfill({ status: 204 });
+  });
   await page.route("**/api/rsvp", async (route) => {
     await route.fulfill({
       status: 503,
@@ -85,4 +103,59 @@ test("guest sees retry message when RSVP submission fails", async ({
   await expect(
     page.getByText("Hiện chưa thể gửi phản hồi. Vui lòng thử lại sau."),
   ).toBeVisible();
+  expect(openedCalendars).toHaveLength(0);
+});
+
+test.describe("iPhone calendar", () => {
+  test.use({ userAgent: devices["iPhone 15 Pro"].userAgent });
+
+  test("opens the iCalendar file after a successful attending RSVP", async ({
+    page,
+  }) => {
+    let attendanceStatus: string | undefined;
+    await page.route("**/api/rsvp", async (route) => {
+      attendanceStatus = route.request().postDataJSON().attendanceStatus;
+      await route.fulfill({
+        status: 201,
+        json: { ok: true, message: "Cảm ơn quý khách đã phản hồi." },
+      });
+    });
+
+    await page.goto("/#rsvp");
+    await page.getByLabel("Tên của quý khách").fill("Nguyễn Văn A");
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Gửi phản hồi" }).click(),
+    ]);
+    expect(attendanceStatus).toBe("attending");
+    expect(download.suggestedFilename()).toBe("le-cuoi-quoc-minh-nhat-ha.ics");
+    await expect(page.getByText("Cảm ơn quý khách đã phản hồi.")).toBeVisible();
+  });
+});
+
+test("a successful RSVP declining the invitation does not open a calendar", async ({
+  page,
+}) => {
+  await page.route(googleCalendarPattern, async (route) => {
+    throw new Error(`Unexpected calendar request: ${route.request().url()}`);
+  });
+  await page.route("**/api/rsvp", async (route) => {
+    expect(route.request().postDataJSON().attendanceStatus).toBe(
+      "not_attending",
+    );
+    await route.fulfill({
+      status: 201,
+      json: { ok: true, message: "Cảm ơn quý khách đã phản hồi." },
+    });
+  });
+  await page.goto("/#rsvp");
+  await page.getByLabel("Tên của quý khách").fill("Nguyễn Văn A");
+  await page
+    .getByRole("radio", { name: "Rất tiếc, tôi không thể tham dự" })
+    .check();
+  await page.getByRole("button", { name: "Gửi phản hồi" }).click();
+  await expect(page.getByText("Cảm ơn quý khách đã phản hồi.")).toBeVisible();
+  await expect(page.getByRole("group", { name: "Thêm vào lịch" })).toHaveCount(
+    0,
+  );
 });

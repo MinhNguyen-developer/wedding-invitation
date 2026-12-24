@@ -10,7 +10,11 @@ import {
   type RsvpRequest,
   type RsvpResponse,
 } from "@/lib/rsvp-schema";
-import { weddingGoogleCalendarUrl } from "@/lib/wedding-calendar";
+import {
+  getMobileWeddingCalendarUrl,
+  weddingCalendarFilePath,
+  weddingGoogleCalendarUrl,
+} from "@/lib/wedding-calendar";
 import { weddingContent } from "@/lib/wedding-content";
 
 export function RsvpForm({
@@ -46,6 +50,8 @@ export function RsvpForm({
 
   async function onSubmit(values: RsvpRequest) {
     setResult(null);
+    const attending = values.attendanceStatus === "attending";
+    let reply: RsvpResponse;
 
     try {
       const response = await fetch("/api/rsvp", {
@@ -53,32 +59,41 @@ export function RsvpForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          attendeeCount:
-            values.attendanceStatus === "attending" ? values.attendeeCount : 0,
+          attendeeCount: attending ? values.attendeeCount : 0,
         }),
       });
       const body = (await response.json()) as RsvpResponse;
-      setResult({
-        ...body,
-        attending: values.attendanceStatus === "attending",
-      });
-
-      if (body.ok) {
-        reset({
-          guestName: initialGuestName,
-          invitedBy: "",
-          attendanceStatus: "attending",
-          attendeeCount: 1,
-          message: "",
-          website: "",
-        });
-      }
+      reply = { ...body, ok: response.ok && body.ok };
     } catch {
       setResult({
         ok: false,
         message:
           "Chưa gửi được phản hồi. Bạn hãy kiểm tra kết nối rồi thử lại nhé.",
       });
+      return;
+    }
+
+    setResult({ ...reply, attending });
+    if (!reply.ok) return;
+
+    reset({
+      guestName: initialGuestName,
+      invitedBy: "",
+      attendanceStatus: "attending",
+      attendeeCount: 1,
+      message: "",
+      website: "",
+    });
+
+    const calendarUrl = attending
+      ? getMobileWeddingCalendarUrl(navigator.userAgent)
+      : null;
+    if (calendarUrl) {
+      try {
+        window.location.assign(calendarUrl);
+      } catch {
+        // The calendar links below are still available if navigation is blocked.
+      }
     }
   }
 
@@ -268,7 +283,7 @@ export function RsvpForm({
                 Thêm vào lịch
               </p>
               <div className="flex flex-wrap gap-x-5">
-                <a href="/lich-cuoi.ics" className="text-link">
+                <a href={weddingCalendarFilePath} className="text-link">
                   Lịch iPhone (.ics)
                 </a>
                 <a
