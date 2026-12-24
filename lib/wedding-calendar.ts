@@ -21,17 +21,23 @@ googleCalendar.search = new URLSearchParams({
   location,
   details: description,
 }).toString();
-export const weddingCalendarFilePath = "/lich-cuoi.ics";
-export const weddingGoogleCalendarUrl = googleCalendar.href;
+export function getWeddingCalendarLink(userAgent: string) {
+  const appleMobile = /\b(?:iPhone|iPad|iPod)\b/i.test(userAgent);
+  if (appleMobile || /\bMacintosh\b/i.test(userAgent)) {
+    return {
+      href: "/lich-cuoi.ics",
+      label: "Lịch",
+      external: false,
+      autoOpen: appleMobile,
+    };
+  }
 
-export function getMobileWeddingCalendarUrl(userAgent: string) {
-  if (/\b(?:iPhone|iPad|iPod)\b/i.test(userAgent)) {
-    return weddingCalendarFilePath;
-  }
-  if (/\bAndroid\b/i.test(userAgent)) {
-    return weddingGoogleCalendarUrl;
-  }
-  return null;
+  return {
+    href: googleCalendar.href,
+    label: "Google Calendar",
+    external: true,
+    autoOpen: /\bAndroid\b/i.test(userAgent),
+  };
 }
 
 function escapeCalendarText(value: string) {

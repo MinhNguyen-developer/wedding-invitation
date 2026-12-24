@@ -10,11 +10,7 @@ import {
   type RsvpRequest,
   type RsvpResponse,
 } from "@/lib/rsvp-schema";
-import {
-  getMobileWeddingCalendarUrl,
-  weddingCalendarFilePath,
-  weddingGoogleCalendarUrl,
-} from "@/lib/wedding-calendar";
+import { getWeddingCalendarLink } from "@/lib/wedding-calendar";
 import { weddingContent } from "@/lib/wedding-content";
 
 export function RsvpForm({
@@ -23,7 +19,8 @@ export function RsvpForm({
   initialGuestName?: string;
 }) {
   const [result, setResult] = useState<
-    (RsvpResponse & { attending?: boolean }) | null
+    | (RsvpResponse & { calendar?: ReturnType<typeof getWeddingCalendarLink> })
+    | null
   >(null);
   const {
     register,
@@ -73,7 +70,11 @@ export function RsvpForm({
       return;
     }
 
-    setResult({ ...reply, attending });
+    const calendar =
+      reply.ok && attending
+        ? getWeddingCalendarLink(navigator.userAgent)
+        : undefined;
+    setResult({ ...reply, calendar });
     if (!reply.ok) return;
 
     reset({
@@ -85,14 +86,11 @@ export function RsvpForm({
       website: "",
     });
 
-    const calendarUrl = attending
-      ? getMobileWeddingCalendarUrl(navigator.userAgent)
-      : null;
-    if (calendarUrl) {
+    if (calendar?.autoOpen) {
       try {
-        window.location.assign(calendarUrl);
+        window.location.assign(calendar.href);
       } catch {
-        // The calendar links below are still available if navigation is blocked.
+        // The calendar link is still available if navigation is blocked.
       }
     }
   }
@@ -274,7 +272,7 @@ export function RsvpForm({
             </div>
           ) : null}
 
-          {result?.ok && result.attending ? (
+          {result?.calendar ? (
             <div role="group" aria-labelledby="rsvp-calendar-title">
               <p
                 id="rsvp-calendar-title"
@@ -282,19 +280,16 @@ export function RsvpForm({
               >
                 Thêm vào lịch
               </p>
-              <div className="flex flex-wrap gap-x-5">
-                <a href={weddingCalendarFilePath} className="text-link">
-                  Lịch iPhone (.ics)
-                </a>
-                <a
-                  href={weddingGoogleCalendarUrl}
-                  className="text-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google Calendar
-                </a>
-              </div>
+              <a
+                href={result.calendar.href}
+                className="text-link"
+                target={result.calendar.external ? "_blank" : undefined}
+                rel={
+                  result.calendar.external ? "noopener noreferrer" : undefined
+                }
+              >
+                {result.calendar.label}
+              </a>
             </div>
           ) : null}
 
